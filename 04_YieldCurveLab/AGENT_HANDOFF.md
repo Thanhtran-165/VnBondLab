@@ -1,3 +1,13 @@
+# Handoff FINAL 5.0 R7
+
+Bản hiện hành của nhánh này là `src/VN_YieldCurveLab_NEW_5_0.pine`, SHA256 `0ec9482e75538c651608304b7ba505ce94635e61caf5ee1d37dfca62f3f4eec3`. Đọc docs/new_5_0/METHODS, READING, VALIDATION, REVIEWS và tests/runtime/README_500. Nhánh riêng `codex/ycl-new-5-0` từ commit fe 0edc 9; không sửa main hoặc publish chỉ báo. CSV feed và ảnh/log UI chỉ local. Không thay thuật toán để ép khớp outcome hoặc mở rộng học thuật sau nghiệm thu.
+
+117 native checks và 35 fixture chuyển offline là hai nhóm riêng; 35 không được đếm lại là native. R7 tách tám page render, context 17 alias chỉ tính ở bar cuối. Full-history vẫn 0. Nguồn 4.0 và các trang/lõi cũ được giữ để đối chiếu.
+
+Phần dưới là handoff 4.0, chỉ giữ để truy vết baseline.
+
+---
+
 # Handoff FINAL4.0 R7
 
 Bản hiện hành của nhánh này là `src/VN_YieldCurveLab_NEW_4_0.pine`. Đọc `docs/new_4_0/UPGRADE.md`, `VALIDATION.md`, `COMPARISON_PRECISION.md` và `tests/runtime/README_400.md`. Chỉ bàn giao trên nhánh `codex/ycl-new-4-0` từ 11 ff 8 ad; không đổi main hoặc publish chỉ báo. Feed CSV và ảnh/log TradingView chỉ local, không commit.

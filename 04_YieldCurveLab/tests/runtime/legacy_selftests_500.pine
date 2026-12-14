@@ -1,0 +1,58 @@
+// Extrait từ R3: fixture chuyển offline để giữ dư token native; không là indicator.
+    localCount += check(na(f_quantile7(array.new_float(),0.5)), "type7 n0") ? 1 : 0
+    localCount += check(f_quantile7(array.from(8.0),0.25) == 8, "type7 n1") ? 1 : 0
+    localCount += check(f_quantile7(array.from(0.0,10.0),0.25) == 2.5, "type7 n2") ? 1 : 0
+    localCount += check(f_quantile7(array.from(4.0,1.0,3.0,2.0),0.25) == 1.75, "type7 unsorted") ? 1 : 0
+    localCount += check(f_quantile7(array.from(2.0,2.0,2.0),0.75) == 2, "type7 ties") ? 1 : 0
+    [rateDown,rateFlat,rateUp] = f_rate3(array.from(-6.0,-5.0,0.0,5.0,6.0),5)
+    localCount += check(rateDown == 40 and rateFlat == 20 and rateUp == 40, "rates inclusive boundaries") ? 1 : 0
+    [emptyDown,emptyFlat,emptyUp] = f_rate3(array.new_float(),5)
+    localCount += check(na(emptyDown) and na(emptyFlat) and na(emptyUp), "rates n0 are missing") ? 1 : 0
+    [dropLo,dropHi] = f_extreme_means(array.from(-100.0,-4.0,0.0,4.0,100.0))
+    localCount += check(dropLo == 25 and dropHi == -25, "drop each extreme separately") ? 1 : 0
+    [oneLo,oneHi] = f_extreme_means(array.from(3.0))
+    localCount += check(na(oneLo) and na(oneHi), "drop extreme n1") ? 1 : 0
+    localCount += check(f_shape(0) == "PHẲNG" and f_shape(-0.1) == "ĐẢO NGƯỢC" and f_shape(0.1) == "DỐC LÊN", "flat means exactly zero") ? 1 : 0
+    localCount += check(f_public_summary(1,5,true) == "Chưa có xu hướng rộng", "S1 is not a flat-price claim") ? 1 : 0
+    localCount += check(f_public_breadth(0,0,false) == "chưa đủ dữ liệu", "missing never displayed as zero breadth") ? 1 : 0
+
+    // Fixture NEW3.1: offset/ring/90%, các phép tách biệt và ưu tiên thiếu mẫu.
+    array<float> tenorRankFixture = array.new_float(757,1.0)
+    array.set(tenorRankFixture,756,100.0)
+    [tr252,tr756] = f_tenor_rank_pair(f_fixture(tenorRankFixture),1.0)
+    localCount += check(tr252==50 and tr756==50, "midrank từng kỳ hạn bỏ hiện tại") ? 1 : 0
+    for j = 0 to 75
+        array.set(tenorRankFixture,j,na)
+    [thin252,thin756] = f_tenor_rank_pair(f_fixture(tenorRankFixture),1.0)
+    localCount += check(thin252==50 and na(thin756), "756 thiếu90%") ? 1 : 0
+    array.set(tenorRankFixture,75,1.0)
+    [enough252,enough756] = f_tenor_rank_pair(f_fixture(tenorRankFixture),1.0)
+    localCount += check(enough252==50 and enough756==50, "756 đạt90%") ? 1 : 0
+    [lp2,lp5,lp10,lpTotal] = f_level_parts(3,-6,9)
+    localCount += check(lp2==1 and lp5==-2 and lp10==3 and lpTotal==2, "phân rã Level20") ? 1 : 0
+    [np2,np5,np10,npTotal] = f_level_parts(na,1,2)
+    localCount += check(na(np2) and na(np5) and na(np10) and na(npTotal), "phân rã thiếu phải NA") ? 1 : 0
+    [oneRatio,oneMax,oneSum,oneName,oneTies] = f_concentration(array.from(0.0,0.0,0.0,0.0,0.0,-5.0))
+    localCount += check(oneRatio==1 and oneMax==5 and oneSum==5 and oneName=="10" and oneTies==1, "top1 một kỳ hạn") ? 1 : 0
+    [tieRatio,tieMax,tieSum,tieNames,tieN] = f_concentration(array.from(1.0,-1.0,0.0,0.0,0.0,0.0))
+    localCount += check(tieRatio==0.5 and tieNames=="1/2" and tieN==2, "top1 đồng hạng tuyệt đối") ? 1 : 0
+    [zeroRatio,zeroMax,zeroSum,zeroNames,zeroN] = f_concentration(array.new_float(6,0.0))
+    localCount += check(na(zeroRatio) and na(zeroMax) and na(zeroSum) and zeroNames=="—" and zeroN==0, "top1 tổng0 là NA") ? 1 : 0
+    [missingRatio,missingMax,missingSum,missingNames,missingN] = f_concentration(array.from(1.0,2.0,3.0,4.0,5.0,float(na)))
+    localCount += check(na(missingRatio) and missingN==0, "top1 thiếu một kỳ hạn") ? 1 : 0
+    [wrongRatio,wrongMax,wrongSum,wrongNames,wrongN] = f_concentration(array.from(1.0,2.0))
+    localCount += check(na(wrongRatio), "top1 bắt buộc sáu kỳ hạn") ? 1 : 0
+    localCount += check(f_persistence(9,-10,20,10,5)=="Thiếu mẫu", "mẫu mỏng trước đổi dấu") ? 1 : 0
+    localCount += check(f_persistence(20,-10,9,10,5)=="Thiếu mẫu", "mẫu mỏng sau đổi dấu") ? 1 : 0
+    localCount += check(f_persistence(10,-5,10,5,5)=="Giảm→Tăng", "hướng median biên inclusive") ? 1 : 0
+    localCount += check(f_persistence(10,0,10,1,5)=="Đi ngang→Đi ngang", "hướng median trong biên") ? 1 : 0
+    localCount += check(f_persistence(10,na,10,1,5)=="Thiếu mẫu", "median NA ưu tiên thiếu") ? 1 : 0
+    localCount += check(f_threshold_agreement(1,1,1,true)=="3/3 cùng nhãn" and f_threshold_agreement(1,2,1,true)=="Nhãn đổi theo ngưỡng", "đồng thuận ngưỡng riêng") ? 1 : 0
+    localCount += check(f_threshold_agreement(0,0,0,false)=="Chưa đủ dữ liệu", "đồng thuận không dùng thiếu") ? 1 : 0
+    localCount += check(f_public_evidence(1,1,array.from(0.0,0.0,0.0,0.0,-6.0,-7.0),5,true)=="20 phiên: 7/10 năm giảm ≥5 bp", "quan sát cục bộ chưa xác nhận") ? 1 : 0
+    localCount += check(f_public_evidence(0,0,array.new_float(6,0.0),5,false)=="Chưa đủ dữ liệu để kết luận", "không diễn giải nguồn thiếu") ? 1 : 0
+
+    localCount += check(f_public_evidence(1,1,array.from(0.0,0.0,0.0,0.0,-4.6,-6.6),5,true)=="20 phiên: chỉ 10 năm giảm ≥5 bp", "headline chỉ số qua biên không nói mọi giảm") ? 1 : 0
+    localCount += check(f_public_evidence(1,1,array.new_float(6,0.0),5,true)=="20 phiên: cả 6 kỳ hạn đổi <5 bp", "headline trong biên rõ thời gian") ? 1 : 0
+    localCount += check(f_public_evidence(6,3,array.from(-6.0,6.0,0.0,0.0,0.0,0.0),5,true)=="20 phiên: 1/6 tăng, 1/6 giảm ≥5 bp", "headline hai hướng không nhân quả") ? 1 : 0
+    localCount += check(f_public_evidence_status(1,1,1,0,true)=="Chưa rõ hướng chung · giảm 1/6", "quan sát và xác nhận tách dòng") ? 1 : 0

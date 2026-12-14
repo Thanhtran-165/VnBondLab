@@ -1,5 +1,15 @@
 # Changelog
 
+## FINAL 5.0 R7 — 2026-12-14
+
+- Một file kế thừa 4.0 R7 từ commit fe 0edc 9; giữ nguyên QA/model/state/run/Episode/outcome, các baseline và main.
+- Rank loại mốc hiện tại trên 252/756/1260/2520 slot trước, coverage 90%, NA rõ; tách vị trí mặt bằng và động lực 20 phiên.
+- Báo cáo đọc nhanh với counts giảm/tăng tới biên và điều cần theo dõi; không suy riêng kỳ vọng/chính sách.
+- Bốn kiểu tái định giá cùng tăng/cùng giảm × dốc tăng/dốc giảm cho bốn cặp 2−1/5−2/10−5/10−2 tại 5/20/60 phiên; tách song song, trái dấu, ít đổi và thiếu.
+- Ba kiểu analog tuyệt đối/tương đối/chỉ động lực, giới hạn mỗi năm một mốc độc lập, khóa ngày đích trước outcome;12 ca độ bền hướng rộng, không xác suất.
+- Compiler:117 native checks +35 fixture chuyển offline để tránh trần token; tám if render độc lập, context chỉ tính bar cuối. Không cap lịch sử tính model hoặc plot.
+- Regression đúng SHA, core không khác baseline; Native Basic có lượt full ba mode và các module mới. Có timeout/retry, phạm vi cụ thể trong docs/new_5_0/VALIDATION.md.
+
 ## FINAL4.0 R7 — 2026-12-14
 
 - Một Pine v 6 từ NEW3.1; ba mode Báo cáo/Phân tích/Nghiên cứu, tiền tệ tùy chọn mặc địnhOFF.

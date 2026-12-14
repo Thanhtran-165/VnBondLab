@@ -1,16 +1,11 @@
-# Release Manifest — FINAL4.0 R7
+# Release Manifest — FINAL 5.0 R7
 
-Canonical: `src/VN_YieldCurveLab_NEW_4_0.pine`,120.922 bytes, SHA256 `e79f37d0b82a478f42a2bda081928116c10031123def04e4763c793acd0f4cc1`, build `FINAL4-20261214-07`, `YCL4 R7`,131 checks, toàn lịch sử (`calc_bars_count=0`).
+Canonical `src/VN_YieldCurveLab_NEW_5_0.pine`, 143.257 bytes, SHA256 `0ec9482e75538c651608304b7ba505ce94635e61caf5ee1d37dfca62f3f4eec3`, build `FINAL5-20261214-07`, `YCL5 R7`, 117 native checks + 35 fixture chuyển offline, `calc_bars_count=0`.
 
-Baseline: NEW3.1 commit 11 ff 8 ad, SHA `cbda0819c8c3e63f37cb0f16f6cd19d93bf555fbd41ebd0ac04eb3ab9151ecc3`. Nhánh bàn giao `codex/ycl-new-4-0`; main không đổi.
+Baseline 4.0 R7 tại commit `fe0edc9254052dbd8c2b87ee5ff036b3bf28f7fd`, SHA256 `e79f37d0b82a478f42a2bda081928116c10031123def04e4763c793acd0f4cc1`. Nhánh `codex/ycl-new-5-0`; không merge main hoặc publish chỉ báo.
 
-Artifacts công khai:
+Công khai: Pine, metadata release, docs/new_5_0 (phương pháp/cách đọc/nghiệm thu/hai phản biện/oracle/kết quả regression/hash), tests/runtime (differential_500.cjs, fixtures_500.cjs, oracle_500.py, legacy_selftests_500.pine, README_500.md). PineTS 0.13.1 dùng lockfile hiện có, không commit node_modules.
 
-- Pine canonical và các baseline giữ nguyên.
-- `docs/new_4_0/UPGRADE.md`, `METHODS.md`, `VALIDATION.md`, `COMPARISON_PRECISION.md`, `REGRESSION_RESULT.json`, `SHA256SUMS_NEW_4_0.txt`.
-- `tests/runtime/differential_400.cjs`, `README_400.md`; dependency PineTS 0.13.1 đã khóa trong package-lock hiện có.
-- README, CHANGELOG, VERSION và manifest hash của package.
+Không công khai: CSV feed, ảnh/log tài khoản TradingView, dump runtime, scratch build và ZIP local. ZIP patch chỉ gồm thay đổi từ baseline fe0edc9; ZIP validation riêng giữ ảnh/biên bản local.
 
-Không công khai: CSV feed thật, ảnh/UI/log tài khoản TradingView, dump runtime, node_modules, scratch build hoặc các ZIP local. Chúng không được stage/commit.
-
-ZIP patch local được tạo từ baseline 11 ff 8 ad; ZIP TradingView validation local giữ bằng chứng và có thể chứa thông tin tài khoản. Hướng dẫn và SHA outputs đi kèm. Không merge/publish chỉ báo qua bước bàn giao này.
+Full-history Basic có các lượt PASS ở ba mode, ba analog và 12 ca độ bền; có timeout/retry. Không bảo đảm mọi lượt mở trang đều thành công, không tuyên bố dư tài nguyên. Chi tiết chính xác cấu hình/coverage trong VALIDATION.md; không suy toàn bộ chỉ báo thành walk-forward.

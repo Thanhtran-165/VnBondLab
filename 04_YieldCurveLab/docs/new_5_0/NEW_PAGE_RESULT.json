@@ -1,0 +1,137 @@
+{
+  "passed": true,
+  "sourceSHA256": "0ec9482e75538c651608304b7ba505ce94635e61caf5ee1d37dfca62f3f4eec3",
+  "bars": 2605,
+  "cases": [
+    {
+      "page": "Tương đồng tương đối",
+      "passed": true,
+      "expected": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "archive": 2605,
+        "zArchive": 2605
+      },
+      "actual": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "archive": 2605,
+        "zArchive": 2605
+      }
+    },
+    {
+      "page": "Tương đồng động lực",
+      "passed": true,
+      "expected": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "archive": 2605
+      },
+      "actual": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "archive": 2605
+      }
+    },
+    {
+      "page": "Độ bền hướng lợi suất",
+      "passed": true,
+      "expected": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "archive": 31
+      },
+      "actual": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "archive": 31
+      }
+    },
+    {
+      "page": "Vị trí đa cửa sổ",
+      "passed": true,
+      "expected": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "tenorCount": 2521
+      },
+      "actual": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521,
+        "tenorCount": 2521
+      }
+    },
+    {
+      "page": "Ma trận hiện tại",
+      "passed": true,
+      "expected": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521
+      },
+      "actual": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521
+      }
+    },
+    {
+      "page": "Bốn kiểu tái định giá",
+      "passed": true,
+      "expected": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521
+      },
+      "actual": {
+        "slots": 2605,
+        "tests": 117,
+        "episodeN": 0,
+        "outcomeN": 0,
+        "levelCount": 2521,
+        "shortCount": 2521
+      }
+    }
+  ]
+}

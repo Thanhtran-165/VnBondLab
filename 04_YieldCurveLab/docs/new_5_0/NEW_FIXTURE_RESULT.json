@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "sourceSHA256": "0ec9482e75538c651608304b7ba505ce94635e61caf5ee1d37dfca62f3f4eec3",
+  "ledgerSHA256": "1ee15cd93122d4b50a7db07a0a41a1f768496a09307e65154731b0d9f92cb771",
+  "offlineLegacyChecks": 35,
+  "missingMaskChecks": 1,
+  "rankChecks": 192,
+  "rankWindows": [
+    252,
+    756,
+    1260,
+    2520
+  ],
+  "rankSamples": [
+    755,
+    1259,
+    2519,
+    2520,
+    3000,
+    4539
+  ],
+  "series": 8,
+  "zChecks": 1440,
+  "zCases": [
+    "đủ252",
+    "đúng227",
+    "thiếu226",
+    "sigma0"
+  ],
+  "limitation": "PineTS local, không thay TradingView. Ledger chỉ đọc local; không được kèm feed vào Git."
+}

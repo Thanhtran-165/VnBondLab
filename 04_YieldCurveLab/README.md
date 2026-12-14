@@ -1,35 +1,24 @@
-# VN YieldCurveLab — FINAL4.0 R7
+# VN YieldCurveLab — FINAL 5.0
 
-Bản bàn giao trên nhánh riêng `codex/ycl-new-4-0`, kế thừa NEW3.1 tại commit `11ff8ad`. Main và các baseline cũ được giữ nguyên. Một file để cài: **[VN_YieldCurveLab_NEW_4_0.pine](src/VN_YieldCurveLab_NEW_4_0.pine)**.
+Một file Pine v6 hoàn chỉnh: **[VN_YieldCurveLab_NEW_5_0.pine](src/VN_YieldCurveLab_NEW_5_0.pine)**. Kế thừa 4.0 R7 tại commit `fe0edc9`; main và các bản cũ được giữ nguyên. Nhánh riêng `codex/ycl-new-5-0`.
 
-Build `FINAL4-20261214-07`, shorttitle `YCL4 R7`,131 self-check, `calc_bars_count=0`. Dùng chart chuẩn TVC:VN10Y,1D, không Replay. Kiểm đúng nhãn/build, số slot đã xử lý và gate trước khi đọc số. Không cần publish chỉ báo.
+Dùng chart chuẩn `TVC:VN10Y`, 1D, không Replay. Toàn lịch sử (`calc_bars_count=0`). Kiểm ngày nguồn, đúng build/nhãn đang chạy, số phiên và gate trước khi đọc bảng; không đọc bảng còn sót từ source cũ trong lúc compile.
 
-- Báo cáo: quan sát 20P/5P, xác nhận và độ rộng; vị trí Level/ngắn; số ngày tăng/giảm của TB2/5/10 với cửa sổ và dải± rõ ràng.
-- Phân tích: giữ sáu trang 3.1; thêm đường đi từng ngày, tám đoạn dốc, tái định giá hai đầu và tiền tệ tùy chọn độc lập.
-- Nghiên cứu: giữ bảy trang Episode; thêm Historical Analogs có ngày đích và Regime Transition có matrix/censoring/audit.
+- **Báo cáo:** mặt bằng so với khoảng 3 năm giao dịch, động lực hiện tại ở đầu ngắn/đầu dài, số kỳ hạn giảm/tăng tới biên và điều cần theo dõi. Không dùng vị trí mặt bằng làm áp lực hiện tại hoặc suy chính sách.
+- **Phân tích:** giữ các trang cũ; thêm rank 252/756/1260/2520 loại mốc hiện tại, ma trận vị trí × động lực và bốn kiểu tái định giá cho 2−1/5−2/10−5/10−2 năm, tại 5/20/60 phiên. Có mixed, một đầu ít đổi, đi ngang và thiếu dữ liệu riêng.
+- **Nghiên cứu:** giữ Episode, trước/từ 2023 và Transition của 4.0; thêm ba kiểu analog tuyệt đối/tương đối/chỉ động lực, checkbox mỗi năm tối đa một mốc và 12 ca kiểm độ bền hướng rộng. Ngày đích khóa prefix, chọn mốc trước outcome, không ép đủ mốc.
 
-R7 đã có các lượt TradingView Basic full-history thành công ở cả ba mode:4.540 slot từ 03/07/2007 đến 11/12/2026, TEST131/131. Có timeout và retry; không bảo đảm mọi lượt dưới hạn mức. Ảnh/log tài khoản chỉ ở ZIP validation local, không nằm trong repo.
+Lợi suất giao dịch không phải zero curve. Không fit Nelson–Siegel, không gán xác suất, không suy riêng kỳ vọng/chính sách hay coi Δ lợi suất là lợi nhuận trái phiếu. Khoảng cách analog không phải độ tin cậy.
 
-Local regression gồm 2.771.720 phép so diagnostic,1.297.324 kiểm canonical production,31.268 kiểm plot với nến mở/đóng,122.580 D20/rank trên ledger thật và các fixture/hook bổ sung. Ngoại lệ số chỉ là 1 ULP ở mép tolerance của group 5/20, được thống kê riêng; không nới comparator state/run/Episode/outcome. Oracle Pine 9 khớp đủ 36 ô ma trận 308 chuyển, thay 304 của oracle binary cũ. Chi tiết ở tài liệu nghiệm thu.
+## Tài liệu
 
-## Tài liệu và kiểm thử
+- [Cách đọc nhanh](docs/new_5_0/READING.md)
+- [Cài đặt/nâng cấp](docs/new_5_0/UPGRADE.md)
+- [Phương pháp](docs/new_5_0/METHODS.md) và [module analog/độ bền](docs/new_5_0/MODULES.md)
+- [Oracle lịch sử](docs/new_5_0/ORACLE.md)
+- [Nghiệm thu/giới hạn](docs/new_5_0/VALIDATION.md)
+- [Kiểm thử tái lập](tests/runtime/README_500.md)
 
-- [Hướng dẫn nâng cấp/cài đặt](docs/new_4_0/UPGRADE.md)
-- [Phương pháp](docs/new_4_0/METHODS.md)
-- [Nghiệm thu và giới hạn](docs/new_4_0/VALIDATION.md)
-- [Đối chiếu precision](docs/new_4_0/COMPARISON_PRECISION.md)
-- [Regression tái lập](tests/runtime/README_400.md)
-- [Manifest](RELEASE_MANIFEST.md) · [SHA256](docs/new_4_0/SHA256SUMS_NEW_4_0.txt)
+Kiểm thử local có mock adapter, đối chiếu core từng bar, nến mở/đóng, coverage, rank và module. PineTS không thay compiler/runtime/UI TradingView. Xem biên bản nghiệm thu để biết đúng SHA và phạm vi native đã kiểm; không suy thời gian Basic từ Node hoặc bảo đảm mọi lượt tránh timeout.
 
-```sh
-npm ci --prefix tests/runtime --ignore-scripts --no-audit --no-fund
-node tests/runtime/differential_400.cjs src/VN_YieldCurveLab_NEW_3_1.pine src/VN_YieldCurveLab_NEW_4_0.pine --ledger /path/ledger.csv
-```
-
-Không truyền ledger thì kiểm ledger được ghi skipped; không được tuyên bố lượt đó xác minh dữ liệu thật. Không commit CSV feed hoặc ảnh/log TradingView.
-
-## Baseline lưu trữ
-
-NEW2.1,2.2,2.2.1,3.0,3.1 và v 3.4.0 vẫn ở `src/` để đối chiếu. v 3.4.0 là dòng Dual Engine cũ, không đồng nhất với FINAL4.0. `tests/verify_release.py` chỉ kiểm baseline v 3.4.0, không phải nghiệm thu 4.0. Tài liệu lịch sử ở các thư mục tương ứng trong `docs/`.
-
-Thống kê mô tả trên vintage nguồn hiện có; không dự báo, xác suất giao dịch, nhân quả, term premium hoặc lợi nhuận trái phiếu. Package không tự gán license; repo owner chọn license riêng.
+CSV feed thật, ảnh/log tài khoản và ZIP validation chỉ local, không được commit/push. Bản bàn giao không tự publish chỉ báo hoặc sửa chỉ báo cloud.
