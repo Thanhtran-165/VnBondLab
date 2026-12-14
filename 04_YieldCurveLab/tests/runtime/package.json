@@ -1,0 +1,11 @@
+{
+  "name": "vn-ycl-regression",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node differential_221.cjs ../../src/VN_YieldCurveLab_NEW_2_2.pine ../../src/VN_YieldCurveLab_NEW_2_2_1.pine"
+  },
+  "dependencies": {
+    "pinets": "0.13.1"
+  }
+}
