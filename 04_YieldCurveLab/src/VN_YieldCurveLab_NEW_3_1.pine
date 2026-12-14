@@ -1,0 +1,1273 @@
+//@version=6
+indicator("VN YieldCurveLab NEW 3.1 — Lợi suất trái phiếu Chính phủ", shorttitle="YCL NEW3.1", overlay=false, precision=4, calc_bars_count=0, dynamic_requests=false)
+// BUILD NEW31-20261214-01. Six government-bond yields only. Bond dynamics and descriptive peer comparison.
+// Observational only. No probability, causality, term-premium or VNINDEX model.
+const string TZ = "Asia/Ho_Chi_Minh"
+const int DAY_MS = 86400000
+const int CAP = 840
+const int REF = 252
+const int LONG_REF = 756
+const int DIFF_CAP = 63
+const int EXPECTED_TESTS = 105
+const float EPS = 0.0000000001
+const float REF_COVERAGE = 0.90
+const float CHANGE_COVERAGE = 0.80
+float noise5 = input.float(2.0, "Biên 5 phiên (bp)", minval=0.5, maxval=30, step=0.5, display=display.none)
+float noise20 = input.float(5.0, "Biên 20 phiên (bp)", minval=1, maxval=60, step=0.5, display=display.none)
+float jumpMin = input.float(25.0, "Sàn kiểm tra nhảy Bond (bp)", minval=10, maxval=100, display=display.none)
+string textSize = input.string("Vừa", "Cỡ chữ Báo cáo", options=["Nhỏ","Vừa"], display=display.none)
+string evidenceView = input.string("Báo cáo", "Chế độ xem", options=["Báo cáo","Chi tiết","Nghiên cứu"], display=display.none)
+string technicalPage = input.string("Tổng quan", "Trang Chi tiết", options=["Tổng quan","Kỳ hạn & nhóm","Dữ liệu & nhãn","Vị trí từng kỳ hạn","Đóng góp & tập trung","Tầng bằng chứng"], display=display.none)
+string researchPage = input.string("Phân bố 20P", "Trang Nghiên cứu", options=["Phân bố 20P","Tỷ lệ 20P","Độ nhạy trung bình","Trước / từ 2023","Độ bền giai đoạn","5/10/20 & đối chứng","Kiểm toán"], display=display.none)
+bool clockValid = ticker.standard(syminfo.tickerid) == "TVC:VN10Y" and timeframe.isdaily and timeframe.multiplier == 1 and chart.is_standard
+if barstate.isfirst and not clockValid
+    runtime.error("YCL NEW: yêu cầu TVC:VN10Y, 1D, chart chuẩn.")
+// Ring giữ nguyên số ô lịch: ô thiếu vẫn được ghi, không dời mảng mỗi commit.
+type History
+    array<float> data
+    int cursor = 0
+    int count = 0
+
+type IntHistory
+    array<int> data
+    int cursor = 0
+    int count = 0
+
+type Ledger
+    History values
+    History diffs
+    float accepted = na
+    int sourceDay = na
+
+f_day(int stamp) =>
+    na(stamp) ? int(na) : timestamp(TZ, year(stamp, TZ), month(stamp, TZ), dayofmonth(stamp, TZ), 0, 0)
+
+f_age(int dayNow, int sourceDay) =>
+    na(dayNow) or na(sourceDay) ? int(na) : int(math.floor((dayNow - sourceDay) / float(DAY_MS)))
+
+f_date(int stamp) =>
+    na(stamp) ? "NA" : str.format_time(stamp, "dd/MM/yy", TZ)
+
+f_new_history(int capacity) =>
+    History.new(array.new_float(capacity,na))
+
+f_new_int_history(int capacity) =>
+    IntHistory.new(array.new_int(capacity,na))
+
+// Chỉ dùng cho fixture; mảng đã đầy nên cursor=0 đặt ô mới nhất ở cuối.
+f_fixture(array<float> xs) =>
+    History.new(xs,0,array.size(xs))
+
+f_tail(History xs, int back) =>
+    float answer = na
+    int capacity = array.size(xs.data)
+    if back >= 0 and back < xs.count
+        answer := array.get(xs.data,(xs.cursor-1-back+capacity)%capacity)
+    answer
+
+f_tail_int(IntHistory xs, int back) =>
+    int answer = na
+    int capacity = array.size(xs.data)
+    if back >= 0 and back < xs.count
+        answer := array.get(xs.data,(xs.cursor-1-back+capacity)%capacity)
+    answer
+
+f_push(History xs, float value, int capacity) =>
+    array.set(xs.data,xs.cursor,value)
+    xs.cursor := xs.cursor+1 == capacity ? 0 : xs.cursor+1
+    xs.count := math.min(xs.count+1,capacity)
+    xs.count
+
+f_push_int(IntHistory xs, int value, int capacity) =>
+    array.set(xs.data,xs.cursor,value)
+    xs.cursor := xs.cursor+1 == capacity ? 0 : xs.cursor+1
+    xs.count := math.min(xs.count+1,capacity)
+    xs.count
+
+// Prefix có một ô 0 trước bước đầu. 62 ô đủ truy ngược mọi cửa sổ ≤61 ô.
+f_coverage(IntHistory prefixes, int slots, int span) =>
+    slots >= span ? f_tail_int(prefixes,0)-f_tail_int(prefixes,span) : 0
+
+f_valid_count(History xs, int length, int offset) =>
+    int count = 0
+    int n = xs.count
+    if length > 0 and offset >= 0 and n >= length + offset
+        for j = 0 to length - 1
+            if not na(f_tail(xs,offset+j))
+                count += 1
+    count
+
+f_rank(History xs, float value, int length, int offset) =>
+    float result = na
+    int n = xs.count
+    if not na(value) and length > 0 and offset >= 0 and n >= length + offset
+        int count = 0
+        float lower = 0.0
+        float equalN = 0.0
+        for j = 0 to length - 1
+            float v = f_tail(xs,offset+j)
+            if not na(v)
+                count += 1
+                lower += v < value - EPS ? 1.0 : 0.0
+                equalN += math.abs(v - value) <= EPS ? 1.0 : 0.0
+        if count >= length * REF_COVERAGE
+            result := 100.0 * (lower + 0.5 * equalN) / count
+    result
+
+f_delta(History xs, int horizon) =>
+    float result = na
+    int span = horizon + 1
+    if horizon >= 1 and xs.count >= span
+        float current = f_tail(xs, 0)
+        float prior = f_tail(xs, horizon)
+        if not na(current) and not na(prior) and f_valid_count(xs, span, 0) >= span * CHANGE_COVERAGE
+            result := 100.0 * (current - prior)
+    result
+
+// Sáu ledger cùng cohort dùng chung độ phủ prefix O(1); vẫn kiểm tra hai endpoint.
+f_delta_covered(History xs, int horizon, int valid) =>
+    float result = na
+    int span = horizon + 1
+    if horizon >= 1 and xs.count >= span and valid >= span * CHANGE_COVERAGE
+        float current = f_tail(xs, 0)
+        float prior = f_tail(xs, horizon)
+        if not na(current) and not na(prior)
+            result := 100.0 * (current - prior)
+    result
+
+currentConfirmed(int state, int run) =>
+    state > 0 and run >= 3
+
+qaStatus(bool core, bool daily) =>
+    not core ? "STOP" : daily ? "PASS" : "PARTIAL: THIẾU Δ1P"
+
+// For series that are already measured in bp, retain the units.
+f_bp_difference(History xs, int horizon) =>
+    float result = na
+    int span = horizon + 1
+    if horizon >= 1 and xs.count >= span
+        float current = f_tail(xs, 0)
+        float prior = f_tail(xs, horizon)
+        if not na(current) and not na(prior) and f_valid_count(xs, span, 0) >= span * CHANGE_COVERAGE
+            result := current - prior
+    result
+
+// Both changes must clear the predeclared 20-bar noise floor. Descriptive, not a signal.
+f_curve_motion(float levelMove, float slopeMove, float threshold) =>
+    string label = "CHƯA PHÂN LOẠI ΔLEVEL/ΔDỐC"
+    if not na(levelMove) and not na(slopeMove) and math.abs(levelMove) >= threshold and math.abs(slopeMove) >= threshold
+        label := (levelMove > 0 ? "MẶT BẰNG TĂNG" : "MẶT BẰNG GIẢM") + " + " + (slopeMove > 0 ? "CHÊNH 10Y−2Y TĂNG" : "CHÊNH 10Y−2Y GIẢM")
+    label
+
+f_belly(float y2, float y5, float y10) =>
+    // 5Y is 3/8 of the distance from 2Y to 10Y, not their midpoint.
+    100.0 * (y5 - (0.625 * y2 + 0.375 * y10))
+
+f_pressure(float levelRank, float slopeRank, float bellyRank, float slopeValue) =>
+    float result = na
+    if not na(levelRank) and not na(slopeRank) and not na(bellyRank) and not na(slopeValue)
+        float slopeRisk = slopeValue <= 0 ? 100.0 : 100.0 - slopeRank
+        result := 0.45 * levelRank + 0.45 * slopeRisk + 0.10 * bellyRank
+    result
+
+f_pressure_ref(History levelH, History slopeH, History bellyH, float lev, float slp, float absBelly, int refOffset) =>
+    f_pressure(f_rank(levelH, lev, REF, refOffset), f_rank(slopeH, slp, REF, refOffset), f_rank(bellyH, absBelly, REF, refOffset), slp)
+
+f_robust_z(History xs, float value) =>
+    float out = na
+    int n = xs.count
+    if n >= REF and not na(value)
+        int count = 0
+        float total = 0.0
+        float squareTotal = 0.0
+        for j = 0 to REF - 1
+            float v = f_tail(xs,j)
+            if not na(v)
+                count += 1
+                total += v
+                squareTotal += v * v
+        if count >= REF * REF_COVERAGE
+            float mu = total / count
+            float sd = math.sqrt(math.max(0.0, squareTotal / count - mu * mu))
+            if sd > 0.00000001
+                float sumW = 0.0
+                float sumW2 = 0.0
+                for j = 0 to REF - 1
+                    float v = f_tail(xs,j)
+                    if not na(v)
+                        float w = math.max(mu - 2.5 * sd, math.min(mu + 2.5 * sd, v))
+                        sumW += w
+                        sumW2 += w * w
+                float mw = sumW / count
+                float sw = math.sqrt(math.max(0.0, sumW2 / count - mw * mw))
+                if sw > 0.00000001
+                    out := (value - mw) / sw
+    out
+
+f_threshold(History ds, float floorBP) =>
+    array<float> work = array.new_float()
+    int n = ds.count
+    if n > 0
+        for j = 0 to math.min(DIFF_CAP, n) - 1
+            float v = f_tail(ds,j)
+            if not na(v)
+                array.push(work, v)
+    float answer = floorBP
+    if array.size(work) >= 20
+        float md = array.median(work)
+        int nw = array.size(work)
+        for j = 0 to nw - 1
+            array.set(work, j, math.abs(array.get(work, j) - md))
+        answer := math.max(floorBP, 8.0 * 1.4826 * array.median(work))
+    answer
+
+f_closed(float v, int srcT, int srcTC, float prevV, int prevT, int prevTC, int cutoff) =>
+    float outV = na
+    int outT = na
+    int outTC = na
+    if not na(v) and not na(srcT) and not na(srcTC) and srcTC <= cutoff
+        outV := v
+        outT := srcT
+        outTC := srcTC
+    else if not na(prevV) and not na(prevT) and not na(prevTC) and prevTC <= cutoff
+        outV := prevV
+        outT := prevT
+        outTC := prevTC
+    [outV, outT, outTC]
+
+// Independent state classifier proven in the NEW Native Probe.
+stability(int a, int b, int c, int p, int q, int r) =>
+    int answer = -1
+    if a != 0 and b != 0 and c != 0
+        answer := 0
+        if a == b and b == c
+            answer := 1
+            if p >= 3 and q >= 3 and r >= 3
+                answer := 2
+    answer
+
+environment(int n, int dm, int um, int gd, int gu, int dw, int uw) =>
+    int answer = 0
+    if n == 6
+        answer := 1
+        if dm >= 4 and um == 0 and gd >= 2 and dw >= 3 and uw <= 1
+            answer := 2
+        else if um >= 4 and dm == 0 and gu >= 2 and uw >= 3 and dw <= 1
+            answer := 3
+        else if dm >= 2 and um >= 2
+            answer := 6
+        else if dm >= 2
+            answer := 4
+        else if um >= 2
+            answer := 5
+    answer
+
+breadthClass(int dn, int up) =>
+    int answer = 99
+    if dn >= 0 and up >= 0 and dn + up <= 6
+        answer := 0
+        if dn >= 4 and up <= 1
+            answer := -3
+        else if up >= 4 and dn <= 1
+            answer := 3
+        else if dn > 0 and up > 0
+            answer := 9
+        else if dn >= 2
+            answer := -2
+        else if up >= 2
+            answer := 2
+        else if dn == 1
+            answer := -1
+        else if up == 1
+            answer := 1
+    answer
+
+nextRun(int candidate, int previous, int previousRun) =>
+    candidate == 0 ? 0 : candidate == previous ? previousRun + 1 : 1
+
+ageOK(int age, int limit) =>
+    not na(age) and age >= 0 and age <= limit
+
+windowOK(int valid, int slots, int lag, int forward) =>
+    slots >= 2 and valid <= slots and valid >= slots * 0.8 and lag >= 0 and lag <= 5 and forward > 0
+
+stateText(int state) =>
+    switch state
+        1 => "CHƯA CÓ XU HƯỚNG RỘNG"
+        2 => "GIẢM RỘNG"
+        3 => "TĂNG RỘNG"
+        4 => "GIẢM CỤC BỘ"
+        5 => "TĂNG CỤC BỘ"
+        6 => "PHÂN HÓA"
+        => "THIẾU DỮ LIỆU"
+
+breadthText(int state) =>
+    switch state
+        -3 => "BOND GIẢM RỘNG"
+        3 => "BOND TĂNG RỘNG"
+        -2 => "BOND GIẢM CỤC BỘ"
+        2 => "BOND TĂNG CỤC BỘ"
+        -1 => "BOND GIẢM 1 KỲ HẠN"
+        1 => "BOND TĂNG 1 KỲ HẠN"
+        9 => "BOND PHÂN HÓA"
+        0 => "BOND ÍT ĐỔI"
+        => "BOND THIẾU DỮ LIỆU"
+
+num(float v, string fmt) =>
+    na(v) ? "NA" : str.tostring(v, fmt)
+
+signed(float v) =>
+    na(v) ? "NA" : (v > 0 ? "+" : "") + str.tostring(v,"0.0")
+
+// Episode audit is descriptive. Confirm on day 3; forward windows start then.
+// Each configuration has a global 20-clock-slot exclusion, across all states.
+// No optimization, p-values, accuracy or causal claims. Current data vintages only.
+type Outcome
+    array<float> changes
+    array<float> early
+    array<float> late
+
+type Episode
+    int startIndex = na
+    int sourceDate = na
+    int state = 0
+    int entered = 0
+    int overlapSkipped = 0
+    int invalid = 0
+
+canEnter(int state, int run, int index, int lastEntry) =>
+    state > 0 and run == 3 and (na(lastEntry) or index-lastEntry > 20)
+
+sampleSlot(int config, int state, int horizonIndex) =>
+    (config*7+state)*3+horizonIndex
+
+historicalDelta(History xs, int horizon, int offset) =>
+    float answer = na
+    if xs.count >= horizon+offset+1 and f_valid_count(xs,horizon+1,offset) >= (horizon+1)*CHANGE_COVERAGE
+        float a = f_tail(xs,offset+horizon)
+        float b = f_tail(xs,offset)
+        if not na(a) and not na(b)
+            answer := 100*(b-a)
+    answer
+
+outcomeText(Outcome o) =>
+    int n = array.size(o.changes)
+    n == 0 ? "n=0 · CHƯA CÓ" : "n=" + str.tostring(n) + " · TB " + signed(array.avg(o.changes)) + "bp · TV " + signed(array.median(o.changes)) + "bp"
+
+periodText(Outcome o) =>
+    "TRƯỚC 2023 n=" + str.tostring(array.size(o.early)) + ":" + signed(array.avg(o.early)) + " | TỪ 2023 n=" + str.tostring(array.size(o.late)) + ":" + signed(array.avg(o.late)) + "bp"
+
+// Thống kê mô tả trên các Outcome hợp lệ; không thay đổi cách chọn đợt.
+// Type 7: h=(n−1)p, nội suy tuyến tính giữa hai thứ tự kề nhau (chỉ số từ 0).
+f_quantile7(array<float> xs, float p) =>
+    float answer = na
+    int n = array.size(xs)
+    if n > 0 and p >= 0 and p <= 1
+        array<float> ordered = array.copy(xs)
+        array.sort(ordered,order.ascending)
+        float h = (n-1)*p
+        int lo = int(math.floor(h))
+        int hi = int(math.ceil(h))
+        float a = array.get(ordered,lo)
+        float b = array.get(ordered,hi)
+        answer := a+(h-lo)*(b-a)
+    answer
+
+// Biên đóng ở hai đuôi: giảm ≤−biên, tăng ≥+biên; ở giữa là |Δ|<biên.
+f_rate3(array<float> xs, float threshold) =>
+    int n = array.size(xs)
+    int down = 0
+    int up = 0
+    if n > 0
+        for j = 0 to n-1
+            float v = array.get(xs,j)
+            down += v <= -threshold ? 1 : 0
+            up += v >= threshold ? 1 : 0
+    float dn = n > 0 ? 100.0*down/n : na
+    float flat = n > 0 ? 100.0*(n-down-up)/n : na
+    float rise = n > 0 ? 100.0*up/n : na
+    [dn,flat,rise]
+
+// Bỏ đúng MỘT quan sát thấp nhất hoặc cao nhất, hai phép tính riêng biệt.
+f_extreme_means(array<float> xs) =>
+    int n = array.size(xs)
+    float dropMin = n > 1 ? (array.sum(xs)-array.min(xs))/(n-1) : na
+    float dropMax = n > 1 ? (array.sum(xs)-array.max(xs))/(n-1) : na
+    [dropMin,dropMax]
+
+f_shape(float slopeValue) =>
+    na(slopeValue) ? "CHƯA ĐỦ" : slopeValue == 0 ? "PHẲNG" : slopeValue > 0 ? "DỐC LÊN" : "ĐẢO NGƯỢC"
+
+f_public_summary(int state, int run, bool ready) =>
+    string answer = "Chưa đủ dữ liệu để kết luận"
+    if ready
+        answer := "Chưa xác nhận hướng chung"
+        if currentConfirmed(state,run)
+            answer := switch state
+                2 => "Lợi suất giảm rộng"
+                3 => "Lợi suất tăng rộng"
+                4 => "Giảm ở một phần kỳ hạn"
+                5 => "Tăng ở một phần kỳ hạn"
+                6 => "Các kỳ hạn đi hai hướng"
+                => "Chưa có xu hướng rộng"
+    answer
+
+f_public_breadth(int down, int up, bool ready) =>
+    ready ? "giảm " + str.tostring(down) + "/6 · tăng " + str.tostring(up) + "/6" : "chưa đủ dữ liệu"
+
+// Câu công chúng nói trực tiếp số kỳ hạn qua biên, không đồng nhất S1 với đứng yên.
+f_public_breadth_text(int down, int up, bool ready, float threshold) =>
+    string boundary = str.replace_all(num(threshold,"0.#"),".",",") + " bp"
+    not ready ? "chưa đủ dữ liệu" : down==0 and up==0 ? "Cả 6 kỳ hạn đổi dưới " + boundary : down>0 and up==0 ? str.tostring(down)+"/6 kỳ hạn giảm từ "+boundary : up>0 and down==0 ? str.tostring(up)+"/6 kỳ hạn tăng từ "+boundary : str.tostring(up)+"/6 tăng, "+str.tostring(down)+"/6 giảm từ "+boundary
+
+f_public_gap(float slopeValue, bool ready) =>
+    not ready or na(slopeValue) ? "chưa đủ dữ liệu" : slopeValue==0 ? "10 năm ngang 2 năm" : "10 năm " + (slopeValue>0 ? "cao hơn" : "thấp hơn") + " 2 năm " + str.replace_all(num(math.abs(slopeValue)*100,"0.0"),".",",") + " bp"
+
+f_short_state(int state) =>
+    switch state
+        1 => "S1 Chưa rộng"
+        2 => "S2 Giảm rộng"
+        3 => "S3 Tăng rộng"
+        4 => "S4 Giảm cục bộ"
+        5 => "S5 Tăng cục bộ"
+        => "S6 Phân hóa"
+
+f_pct(float value) =>
+    na(value) ? "—" : str.tostring(value,"0.0")+"%"
+
+// Vị trí riêng từng kỳ hạn; không dùng rank của Level để nói thay đường ngắn.
+// Hai cửa sổ loại hiện tại (offset1), giữ quy tắc 90% và midrank/EPS của lõi.
+f_tenor_rank_pair(History xs, float value) =>
+    [f_rank(xs,value,REF,1),f_rank(xs,value,LONG_REF,1)]
+
+// Đóng góp số học vào Level chỉ dùng 2/5/10 năm, không phải quy kết nhân quả.
+f_level_parts(float d2, float d5, float d10) =>
+    bool valid = not na(d2) and not na(d5) and not na(d10)
+    float p2 = valid ? d2/3.0 : na
+    float p5 = valid ? d5/3.0 : na
+    float p10 = valid ? d10/3.0 : na
+    [p2,p5,p10,valid ? p2+p5+p10 : float(na)]
+
+// Tập trung theo độ lớn tuyệt đối của sáu Δ20; đồng hạng dùng cùng EPS như lõi.
+// Chỉ số không có ngưỡng kết luận tự đặt; khác độ rộng và đóng góp Level.
+f_concentration(array<float> changes) =>
+    bool valid = array.size(changes)==6
+    float total = 0.0
+    float largest = 0.0
+    string leaders = "—"
+    int ties = 0
+    if valid
+        for j = 0 to 5
+            float v = array.get(changes,j)
+            valid := valid and not na(v)
+            total += math.abs(v)
+            largest := math.max(largest,math.abs(v))
+    if valid and total>0
+        leaders := ""
+        array<string> names = array.from("1","2","3","5","7","10")
+        for j = 0 to 5
+            if math.abs(math.abs(array.get(changes,j))-largest)<=EPS
+                leaders += (ties>0 ? "/" : "")+array.get(names,j)
+                ties += 1
+    else
+        valid := false
+    [valid ? largest/total : float(na),valid ? largest : float(na),valid ? total : float(na),leaders,ties]
+
+f_median_direction(float value, float threshold) =>
+    na(value) ? "Thiếu" : value<=-threshold ? "Giảm" : value>=threshold ? "Tăng" : "Đi ngang"
+
+// Mẫu mỏng được ưu tiên hơn câu chuyện đổi dấu; n≥10 chỉ là quy ước hiển thị.
+f_persistence(int nEarly, float mEarly, int nLate, float mLate, float threshold) =>
+    nEarly<10 or nLate<10 or na(mEarly) or na(mLate) ? "Thiếu mẫu" : f_median_direction(mEarly,threshold)+"→"+f_median_direction(mLate,threshold)
+
+f_threshold_agreement(int lowState, int baseState, int highState, bool ready) =>
+    not ready or lowState==0 or baseState==0 or highState==0 ? "Chưa đủ dữ liệu" : lowState==baseState and baseState==highState ? "3/3 cùng nhãn" : "Nhãn đổi theo ngưỡng"
+
+// Câu ngắn là quan sát kỳ hạn qua biên20, tách khỏi xác nhận nhãn chung.
+f_public_evidence(int state, int run, array<float> changes, float threshold, bool ready) =>
+    string answer = "Chưa đủ dữ liệu để kết luận"
+    bool valid = ready and array.size(changes)==6
+    int down = 0
+    int up = 0
+    string lower = ""
+    string higher = ""
+    array<string> names = array.from("1","2","3","5","7","10")
+    if valid
+        for j = 0 to 5
+            float d = array.get(changes,j)
+            valid := valid and not na(d)
+            if d<=-threshold
+                lower += (down>0 ? "/" : "")+array.get(names,j)
+                down += 1
+            if d>=threshold
+                higher += (up>0 ? "/" : "")+array.get(names,j)
+                up += 1
+    if valid
+        string boundary = str.replace_all(num(threshold,"0.#"),".",",")+" bp"
+        string lowerWho = down<=2 ? (down==1 ? "chỉ " : "")+lower+" năm" : str.tostring(down)+"/6 kỳ hạn"
+        string higherWho = up<=2 ? (up==1 ? "chỉ " : "")+higher+" năm" : str.tostring(up)+"/6 kỳ hạn"
+        answer := "20 phiên: "+(down==0 and up==0 ? "cả 6 kỳ hạn đổi <"+boundary : down>0 and up==0 ? lowerWho+" giảm ≥"+boundary : up>0 and down==0 ? higherWho+" tăng ≥"+boundary : str.tostring(up)+"/6 tăng, "+str.tostring(down)+"/6 giảm ≥"+boundary)
+    answer
+
+// Xác nhận nhãn chung và độ rộng hiện tại tách khỏi headline quan sát qua biên.
+f_public_evidence_status(int state, int run, int down, int up, bool ready) =>
+    string status = not ready ? "Chưa đủ dữ liệu" : currentConfirmed(state,run) ? f_public_summary(state,run,true)+" (≥3 phiên)" : "Chưa rõ hướng chung"
+    string breadth = not ready ? "" : down>0 and up==0 ? " · giảm "+str.tostring(down)+"/6" : up>0 and down==0 ? " · tăng "+str.tostring(up)+"/6" : down==0 and up==0 ? " · 0/6 qua biên" : " · tăng "+str.tostring(up)+"/6, giảm "+str.tostring(down)+"/6"
+    status+breadth
+
+check(bool condition, string name) =>
+    if not condition
+        runtime.error("YCL NEW TEST FAIL: " + name)
+    condition
+
+var int testCount = 0
+if barstate.isfirst
+    testCount += check(breadthClass(0,0) == 0, "no move") ? 1 : 0
+    testCount += check(breadthClass(1,0) == -1, "one falling tenor is concentrated") ? 1 : 0
+    testCount += check(breadthClass(0,1) == 1, "one rising tenor is concentrated") ? 1 : 0
+    testCount += check(breadthClass(1,1) == 9, "opposed singleton moves are mixed") ? 1 : 0
+    testCount += check(breadthClass(2,0) == -2, "local cooling") ? 1 : 0
+    testCount += check(breadthClass(0,3) == 2, "local heating") ? 1 : 0
+    testCount += check(breadthClass(4,1) == -3, "broad cooling") ? 1 : 0
+    testCount += check(breadthClass(1,5) == 3, "broad heating") ? 1 : 0
+    testCount += check(breadthClass(2,2) == 9, "two sided breadth") ? 1 : 0
+    testCount += check(breadthClass(-1,0) == 99, "invalid counts do not look flat") ? 1 : 0
+    testCount += check(breadthClass(4,4) == 99, "invalid total") ? 1 : 0
+    testCount += check(windowOK(0,0,0,1) == false, "missing observation invalidates window") ? 1 : 0
+    testCount += check(windowOK(8,10,0,1) == true, "80 percent coverage passes") ? 1 : 0
+    testCount += check(windowOK(7,10,0,1) == false, "below 80 percent fails") ? 1 : 0
+    testCount += check(windowOK(8,10,5,1) == true, "lag five passes") ? 1 : 0
+    testCount += check(windowOK(10,10,6,1) == false, "lag six fails") ? 1 : 0
+    testCount += check(windowOK(10,10,0,0) == false, "same endpoint rejected") ? 1 : 0
+    testCount += check(windowOK(10,10,-1,1) == false, "negative lag rejected") ? 1 : 0
+    testCount += check(ageOK(-1,5) == false, "future source rejected") ? 1 : 0
+    testCount += check(ageOK(5,5) == true, "age threshold inclusive") ? 1 : 0
+    testCount += check(ageOK(6,5) == false, "source expires") ? 1 : 0
+    testCount += check(ageOK(int(na),5) == false, "unknown source age rejected") ? 1 : 0
+    testCount += check(environment(6,0,0,0,0,0,0) == 1, "base stable environment") ? 1 : 0
+    testCount += check(environment(6,4,0,2,0,3,1) == 2, "broad down needs week support") ? 1 : 0
+    testCount += check(environment(6,4,0,2,0,2,0) == 4, "month down without week support is local") ? 1 : 0
+    testCount += check(environment(6,0,4,0,2,0,3) == 3, "broad up") ? 1 : 0
+    testCount += check(environment(6,2,2,1,1,2,2) == 6, "mixed environment") ? 1 : 0
+    testCount += check(environment(5,4,0,2,0,3,0) == 0, "missing tenor prevents environment") ? 1 : 0
+    testCount += check(environment(0,0,0,0,0,0,0) == 0, "month insufficient dominates") ? 1 : 0
+    testCount += check(nextRun(0,1,8) == 0, "state invalid resets persistence") ? 1 : 0
+    testCount += check(nextRun(1,1,8) == 9, "same state extends persistence") ? 1 : 0
+    testCount += check(nextRun(2,1,8) == 1, "changed state resets to one") ? 1 : 0
+    testCount += check(stability(1,1,1,8,8,8) == 2, "fully stable sensitivity") ? 1 : 0
+    testCount += check(stability(2,2,2,3,3,2) == 1, "same candidate but unconfirmed") ? 1 : 0
+    testCount += check(stability(1,4,4,8,3,3) == 0, "threshold sensitive") ? 1 : 0
+    testCount += check(stability(0,0,0,0,0,0) == -1, "missing sensitivity is not disagreement") ? 1 : 0
+    testCount += check(stability(1,1,1,1,1,1) == 1, "fractional minimum prevents spurious stability") ? 1 : 0
+    testCount += check(math.abs(f_rank(f_fixture(array.from(1.0,2.0,3.0,100.0)),100.0,3,1)-100) < 0.000001, "prior rank") ? 1 : 0
+    testCount += check(math.abs(f_rank(f_fixture(array.from(4.0,4.0,4.0,4.0)),4.0,3,1)-50) < 0.000001, "rank ties") ? 1 : 0
+    testCount += check(na(f_rank(f_fixture(array.from(1.0,2.0)),2.0,3,1)), "rank warmup") ? 1 : 0
+    testCount += check(math.abs(f_delta(f_fixture(array.from(3.5,3.55)),1)-5) < 0.000001, "bp units") ? 1 : 0
+    testCount += check(na(f_delta(f_fixture(array.from(3.5,float(na),3.55)),1)), "no missing compression") ? 1 : 0
+    testCount += check(math.abs(f_belly(2,5,10)) < 0.000001, "maturity interpolation") ? 1 : 0
+    testCount += check(math.abs(f_bp_difference(f_fixture(array.from(10.0,11.0,14.0)),2)-4.0) < 0.000001, "signed-belly bp change") ? 1 : 0
+    testCount += check(na(f_bp_difference(f_fixture(array.from(10.0,float(na),14.0)),2)), "signed-belly missing endpoint") ? 1 : 0
+    testCount += check(f_curve_motion(6,6,5) == "MẶT BẰNG TĂNG + CHÊNH 10Y−2Y TĂNG", "rising spread") ? 1 : 0
+    testCount += check(f_curve_motion(-6,-6,5) == "MẶT BẰNG GIẢM + CHÊNH 10Y−2Y GIẢM", "falling spread") ? 1 : 0
+    testCount += check(f_curve_motion(4,6,5) == "CHƯA PHÂN LOẠI ΔLEVEL/ΔDỐC", "small level not classified") ? 1 : 0
+    testCount += check(canEnter(1,3,100,int(na)), "first confirmed episode enters") ? 1 : 0
+    testCount += check(not canEnter(1,2,100,int(na)), "no entry before confirmation") ? 1 : 0
+    testCount += check(not canEnter(1,4,100,int(na)), "one entry per candidate run") ? 1 : 0
+    testCount += check(not canEnter(1,3,120,100), "shared 20th endpoint excluded") ? 1 : 0
+    testCount += check(canEnter(1,3,121,100), "first disjoint endpoint admitted") ? 1 : 0
+    testCount += check(not canEnter(0,3,121,100), "invalid state cannot enter") ? 1 : 0
+    testCount += check(sampleSlot(0,1,0) == 3 and sampleSlot(2,6,2) == 62, "outcome grid indexing") ? 1 : 0
+    testCount += check(math.abs(historicalDelta(f_fixture(array.from(1.0,1.1,1.2,1.3)),1,1)-10) < 0.000001, "prior week offset units") ? 1 : 0
+    testCount += check(na(historicalDelta(f_fixture(array.from(1.0,float(na),1.2)),1,1)), "prior missing endpoint rejected") ? 1 : 0
+    testCount += check(math.abs(historicalDelta(f_fixture(array.from(1.0,1.1,1.2,1.3)),2,0)-20) < 0.000001, "forward delta known fixture") ? 1 : 0
+    testCount += check(currentConfirmed(2,3), "xác nhận tại ngày ba") ? 1 : 0
+    testCount += check(not currentConfirmed(0,8) and not currentConfirmed(2,2), "không xác nhận thiếu nhãn hoặc thiếu bền") ? 1 : 0
+    testCount += check(qaStatus(true,false) == "PARTIAL: THIẾU Δ1P", "thiếu delta1 là partial") ? 1 : 0
+    testCount += check(qaStatus(false,true) == "STOP", "thiếu lõi dừng phát hành") ? 1 : 0
+    testCount += check(math.abs(f_delta_covered(f_fixture(array.from(3.5,3.55)),1,2)-5) < 0.000001, "delta dùng độ phủ chung") ? 1 : 0
+    testCount += check(na(f_delta_covered(f_fixture(array.from(3.5,float(na))),1,1)), "độ phủ chung không bỏ qua endpoint") ? 1 : 0
+
+    History wrap = f_fixture(array.from(1.0,2.0,3.0))
+    f_push(wrap,4.0,3)
+    testCount += check(f_tail(wrap,0) == 4 and f_tail(wrap,2) == 2 and na(f_tail(wrap,3)), "ring qua biên giữ offset") ? 1 : 0
+    testCount += check(math.abs(f_delta(wrap,2)-200) < 0.000001, "delta qua biên ring") ? 1 : 0
+    f_push(wrap,float(na),3)
+    testCount += check(f_valid_count(wrap,3,0) == 2 and na(f_delta(wrap,1)), "ring không nén ô thiếu") ? 1 : 0
+    IntHistory intWrap = f_new_int_history(3)
+    f_push_int(intWrap,1,3)
+    f_push_int(intWrap,2,3)
+    f_push_int(intWrap,3,3)
+    f_push_int(intWrap,4,3)
+    testCount += check(f_tail_int(intWrap,0) == 4 and f_tail_int(intWrap,2) == 2, "ring ngày và state giữ số nguyên") ? 1 : 0
+    IntHistory prefixFixture = f_new_int_history(4)
+    f_push_int(prefixFixture,0,4)
+    f_push_int(prefixFixture,1,4)
+    f_push_int(prefixFixture,1,4)
+    f_push_int(prefixFixture,2,4)
+    testCount += check(f_coverage(prefixFixture,3,3) == 2 and f_coverage(prefixFixture,3,4) == 0, "prefix giữ ô thiếu và warmup") ? 1 : 0
+    f_push_int(prefixFixture,3,4)
+    testCount += check(f_coverage(prefixFixture,4,3) == 2, "prefix qua biên ring") ? 1 : 0
+
+    testCount += check(na(f_quantile7(array.new_float(),0.5)), "type7 n0") ? 1 : 0
+    testCount += check(f_quantile7(array.from(8.0),0.25) == 8, "type7 n1") ? 1 : 0
+    testCount += check(f_quantile7(array.from(0.0,10.0),0.25) == 2.5, "type7 n2") ? 1 : 0
+    testCount += check(f_quantile7(array.from(4.0,1.0,3.0,2.0),0.25) == 1.75, "type7 unsorted") ? 1 : 0
+    testCount += check(f_quantile7(array.from(2.0,2.0,2.0),0.75) == 2, "type7 ties") ? 1 : 0
+    [rateDown,rateFlat,rateUp] = f_rate3(array.from(-6.0,-5.0,0.0,5.0,6.0),5)
+    testCount += check(rateDown == 40 and rateFlat == 20 and rateUp == 40, "rates inclusive boundaries") ? 1 : 0
+    [emptyDown,emptyFlat,emptyUp] = f_rate3(array.new_float(),5)
+    testCount += check(na(emptyDown) and na(emptyFlat) and na(emptyUp), "rates n0 are missing") ? 1 : 0
+    [dropLo,dropHi] = f_extreme_means(array.from(-100.0,-4.0,0.0,4.0,100.0))
+    testCount += check(dropLo == 25 and dropHi == -25, "drop each extreme separately") ? 1 : 0
+    [oneLo,oneHi] = f_extreme_means(array.from(3.0))
+    testCount += check(na(oneLo) and na(oneHi), "drop extreme n1") ? 1 : 0
+    testCount += check(f_shape(0) == "PHẲNG" and f_shape(-0.1) == "ĐẢO NGƯỢC" and f_shape(0.1) == "DỐC LÊN", "flat means exactly zero") ? 1 : 0
+    testCount += check(f_public_summary(1,5,true) == "Chưa có xu hướng rộng", "S1 is not a flat-price claim") ? 1 : 0
+    testCount += check(f_public_breadth(0,0,false) == "chưa đủ dữ liệu", "missing never displayed as zero breadth") ? 1 : 0
+
+    // Fixture NEW3.1: offset/ring/90%, các phép tách biệt và ưu tiên thiếu mẫu.
+    array<float> tenorRankFixture = array.new_float(757,1.0)
+    array.set(tenorRankFixture,756,100.0)
+    [tr252,tr756] = f_tenor_rank_pair(f_fixture(tenorRankFixture),1.0)
+    testCount += check(tr252==50 and tr756==50, "midrank từng kỳ hạn bỏ hiện tại") ? 1 : 0
+    for j = 0 to 75
+        array.set(tenorRankFixture,j,na)
+    [thin252,thin756] = f_tenor_rank_pair(f_fixture(tenorRankFixture),1.0)
+    testCount += check(thin252==50 and na(thin756), "756 thiếu90%") ? 1 : 0
+    array.set(tenorRankFixture,75,1.0)
+    [enough252,enough756] = f_tenor_rank_pair(f_fixture(tenorRankFixture),1.0)
+    testCount += check(enough252==50 and enough756==50, "756 đạt90%") ? 1 : 0
+    [lp2,lp5,lp10,lpTotal] = f_level_parts(3,-6,9)
+    testCount += check(lp2==1 and lp5==-2 and lp10==3 and lpTotal==2, "phân rã Level20") ? 1 : 0
+    [np2,np5,np10,npTotal] = f_level_parts(na,1,2)
+    testCount += check(na(np2) and na(np5) and na(np10) and na(npTotal), "phân rã thiếu phải NA") ? 1 : 0
+    [oneRatio,oneMax,oneSum,oneName,oneTies] = f_concentration(array.from(0.0,0.0,0.0,0.0,0.0,-5.0))
+    testCount += check(oneRatio==1 and oneMax==5 and oneSum==5 and oneName=="10" and oneTies==1, "top1 một kỳ hạn") ? 1 : 0
+    [tieRatio,tieMax,tieSum,tieNames,tieN] = f_concentration(array.from(1.0,-1.0,0.0,0.0,0.0,0.0))
+    testCount += check(tieRatio==0.5 and tieNames=="1/2" and tieN==2, "top1 đồng hạng tuyệt đối") ? 1 : 0
+    [zeroRatio,zeroMax,zeroSum,zeroNames,zeroN] = f_concentration(array.new_float(6,0.0))
+    testCount += check(na(zeroRatio) and na(zeroMax) and na(zeroSum) and zeroNames=="—" and zeroN==0, "top1 tổng0 là NA") ? 1 : 0
+    [missingRatio,missingMax,missingSum,missingNames,missingN] = f_concentration(array.from(1.0,2.0,3.0,4.0,5.0,float(na)))
+    testCount += check(na(missingRatio) and missingN==0, "top1 thiếu một kỳ hạn") ? 1 : 0
+    [wrongRatio,wrongMax,wrongSum,wrongNames,wrongN] = f_concentration(array.from(1.0,2.0))
+    testCount += check(na(wrongRatio), "top1 bắt buộc sáu kỳ hạn") ? 1 : 0
+    testCount += check(f_persistence(9,-10,20,10,5)=="Thiếu mẫu", "mẫu mỏng trước đổi dấu") ? 1 : 0
+    testCount += check(f_persistence(20,-10,9,10,5)=="Thiếu mẫu", "mẫu mỏng sau đổi dấu") ? 1 : 0
+    testCount += check(f_persistence(10,-5,10,5,5)=="Giảm→Tăng", "hướng median biên inclusive") ? 1 : 0
+    testCount += check(f_persistence(10,0,10,1,5)=="Đi ngang→Đi ngang", "hướng median trong biên") ? 1 : 0
+    testCount += check(f_persistence(10,na,10,1,5)=="Thiếu mẫu", "median NA ưu tiên thiếu") ? 1 : 0
+    testCount += check(f_threshold_agreement(1,1,1,true)=="3/3 cùng nhãn" and f_threshold_agreement(1,2,1,true)=="Nhãn đổi theo ngưỡng", "đồng thuận ngưỡng riêng") ? 1 : 0
+    testCount += check(f_threshold_agreement(0,0,0,false)=="Chưa đủ dữ liệu", "đồng thuận không dùng thiếu") ? 1 : 0
+    testCount += check(f_public_evidence(1,1,array.from(0.0,0.0,0.0,0.0,-6.0,-7.0),5,true)=="20 phiên: 7/10 năm giảm ≥5 bp", "quan sát cục bộ chưa xác nhận") ? 1 : 0
+    testCount += check(f_public_evidence(0,0,array.new_float(6,0.0),5,false)=="Chưa đủ dữ liệu để kết luận", "không diễn giải nguồn thiếu") ? 1 : 0
+
+    testCount += check(f_public_evidence(1,1,array.from(0.0,0.0,0.0,0.0,-4.6,-6.6),5,true)=="20 phiên: chỉ 10 năm giảm ≥5 bp", "headline chỉ số qua biên không nói mọi giảm") ? 1 : 0
+    testCount += check(f_public_evidence(1,1,array.new_float(6,0.0),5,true)=="20 phiên: cả 6 kỳ hạn đổi <5 bp", "headline trong biên rõ thời gian") ? 1 : 0
+    testCount += check(f_public_evidence(6,3,array.from(-6.0,6.0,0.0,0.0,0.0,0.0),5,true)=="20 phiên: 1/6 tăng, 1/6 giảm ≥5 bp", "headline hai hướng không nhân quả") ? 1 : 0
+    testCount += check(f_public_evidence_status(1,1,1,0,true)=="Chưa rõ hướng chung · giảm 1/6", "quan sát và xác nhận tách dòng") ? 1 : 0
+
+// SOURCE ADAPTER
+[raw0, t0, tc0, prev0, pt0, pc0] = request.security("TVC:VN01Y", "D", [close,time,time_close,close[1],time[1],time_close[1]], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+[raw1, t1, tc1, prev1, pt1, pc1] = request.security("TVC:VN02Y", "D", [close,time,time_close,close[1],time[1],time_close[1]], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+[raw2, t2, tc2, prev2, pt2, pc2] = request.security("TVC:VN03Y", "D", [close,time,time_close,close[1],time[1],time_close[1]], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+[raw3, t3, tc3, prev3, pt3, pc3] = request.security("TVC:VN05Y", "D", [close,time,time_close,close[1],time[1],time_close[1]], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+[raw4, t4, tc4, prev4, pt4, pc4] = request.security("TVC:VN07Y", "D", [close,time,time_close,close[1],time[1],time_close[1]], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+[raw5, t5, tc5, prev5, pt5, pc5] = request.security("TVC:VN10Y", "D", [close,time,time_close,close[1],time[1],time_close[1]], gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_off, ignore_invalid_symbol=true)
+int cutoff = barstate.isrealtime ? math.min(timenow,time_close) : time_close
+int day = f_day(time)
+[v0, d0, c0] = f_closed(raw0,t0,tc0,prev0,pt0,pc0,cutoff)
+[v1, d1, c1] = f_closed(raw1,t1,tc1,prev1,pt1,pc1,cutoff)
+[v2, d2, c2] = f_closed(raw2,t2,tc2,prev2,pt2,pc2,cutoff)
+[v3, d3, c3] = f_closed(raw3,t3,tc3,prev3,pt3,pc3,cutoff)
+[v4, d4, c4] = f_closed(raw4,t4,tc4,prev4,pt4,pc4,cutoff)
+[v5, d5, c5] = f_closed(raw5,t5,tc5,prev5,pt5,pc5,cutoff)
+array<float> incoming = array.from(v0,v1,v2,v3,v4,v5)
+array<int> dates = array.from(f_day(d0),f_day(d1),f_day(d2),f_day(d3),f_day(d4),f_day(d5))
+var array<Ledger> bond = array.new<Ledger>()
+var array<Ledger> groups = array.new<Ledger>()
+if barstate.isfirst
+    for j = 0 to 5
+        array.push(bond,Ledger.new(f_new_history(CAP),f_new_history(DIFF_CAP)))
+    for j = 0 to 2
+        array.push(groups,Ledger.new(f_new_history(CAP),f_new_history(DIFF_CAP)))
+var IntHistory clock = f_new_int_history(CAP)
+var IntHistory acceptedPrefix = f_new_int_history(62)
+var int acceptedCount = 0
+var int processedSlots = 0
+var int firstProcessedDay = na
+var int coverage1 = 0
+var int coverage5 = 0
+var int coverage10 = 0
+var int coverage20 = 0
+var int coverage60 = 0
+if barstate.isfirst
+    f_push_int(acceptedPrefix,0,62)
+var History levels = f_new_history(CAP)
+var History slopes = f_new_history(CAP)
+var History bellies = f_new_history(CAP)
+var History signedBellies = f_new_history(CAP)
+var IntHistory stateHistory = f_new_int_history(CAP)
+var array<float> pendingCurve = array.new_float(6,na)
+var array<float> thresholds = array.new_float(6,na)
+var array<int> states = array.new_int(3,0)
+var array<int> runs = array.new_int(3,0)
+var array<int> groupStates = array.new_int(3,0)
+var array<int> groupRuns = array.new_int(3,0)
+var array<float> delta1 = array.new_float(6,na)
+var array<float> delta5 = array.new_float(6,na)
+var array<float> delta20 = array.new_float(6,na)
+var array<float> delta60 = array.new_float(6,na)
+var array<float> group5 = array.new_float(3,na)
+var array<float> group20 = array.new_float(3,na)
+var int processed = na
+var int bondDay = na
+var bool bondOK = false
+var string bondQA = "BUILDING"
+var int pendingN = 0
+var int broadN = 0
+var int broadDirection = 0
+var int confirmed = 0
+var int confirmedDay = na
+var int eligibleCount = 0
+var int agreementCount = 0
+var int stressStart = na
+var int dn5 = 0
+var int up5 = 0
+var int dn20 = 0
+var int up20 = 0
+bool commit = clockValid and barstate.isconfirmed and (na(processed) or processed != time)
+if commit
+    f_push_int(clock,day,CAP)
+    processedSlots += 1
+    firstProcessedDay := na(firstProcessedDay) ? day : firstProcessedDay
+    // Whole-cohort acceptance; invalid dates and quarantine are NA in the ledger.
+    bool present = true
+    bool inRange = true
+    bool aligned = true
+    int shocks = 0
+    int positive = 0
+    int negative = 0
+    for j = 0 to 5
+        Ledger leg = array.get(bond,j)
+        float value = array.get(incoming,j)
+        int sourceDay = array.get(dates,j)
+        present := present and not na(value) and not na(sourceDay)
+        inRange := inRange and not na(value) and value >= -5 and value <= 30
+        aligned := aligned and not na(sourceDay) and sourceDay == day
+        float threshold = jumpMin
+        if not na(leg.accepted) and not na(value) and math.abs(value-leg.accepted)*100 > jumpMin
+            threshold := f_threshold(leg.diffs,jumpMin)
+        array.set(thresholds,j,threshold)
+        if not na(leg.accepted) and not na(value) and math.abs(value-leg.accepted)*100 > threshold
+            shocks += 1
+            positive += value > leg.accepted ? 1 : 0
+            negative += value < leg.accepted ? 1 : 0
+    bondOK := false
+    if not present or not inRange or not aligned
+        bondQA := not present ? "MISSING" : not inRange ? "RANGE ERROR" : "WAIT SAME DATE"
+        pendingN := 0
+        broadN := 0
+        broadDirection := 0
+    else if shocks == 0
+        bondOK := true
+        bondQA := "PASS"
+        pendingN := 0
+        broadN := 0
+        broadDirection := 0
+    else
+        int direction = positive >= 4 and negative == 0 ? 1 : negative >= 4 and positive == 0 ? -1 : 0
+        if direction != 0
+            broadN := direction == broadDirection ? broadN+1 : 1
+            broadDirection := direction
+            pendingN := 0
+            bondOK := broadN >= 2
+            bondQA := bondOK ? "PASS BROAD SHOCK" : "QUARANTINE BROAD"
+            if bondOK
+                broadN := 0
+                broadDirection := 0
+        else
+            broadN := 0
+            broadDirection := 0
+            bool matches = pendingN > 0
+            for j = 0 to 5
+                float previousPending = array.get(pendingCurve,j)
+                float value = array.get(incoming,j)
+                float tolerance = math.max(10.0,array.get(thresholds,j)*0.5)
+                matches := matches and not na(previousPending) and math.abs(value-previousPending)*100 <= tolerance
+                array.set(pendingCurve,j,value)
+            pendingN := matches ? pendingN+1 : 1
+            bondOK := pendingN >= 2
+            bondQA := bondOK ? "PASS SHOCK" : "QUARANTINE"
+            if bondOK
+                pendingN := 0
+    for j = 0 to 5
+        Ledger leg = array.get(bond,j)
+        float value = bondOK ? array.get(incoming,j) : na
+        f_push(leg.diffs,100*(value-f_tail(leg.values,0)),DIFF_CAP)
+        f_push(leg.values,value,CAP)
+        if bondOK
+            leg.accepted := value
+            leg.sourceDay := day
+    // Prefix chỉ tiến khi ledger tiến; nến mở không sinh thêm ô.
+    acceptedCount += bondOK ? 1 : 0
+    f_push_int(acceptedPrefix,acceptedCount,62)
+    coverage1 := f_coverage(acceptedPrefix,processedSlots,2)
+    coverage5 := f_coverage(acceptedPrefix,processedSlots,6)
+    coverage10 := f_coverage(acceptedPrefix,processedSlots,11)
+    coverage20 := f_coverage(acceptedPrefix,processedSlots,21)
+    coverage60 := f_coverage(acceptedPrefix,processedSlots,61)
+    for j = 0 to 5
+        Ledger leg = array.get(bond,j)
+        array.set(delta5,j,f_delta_covered(leg.values,5,coverage5))
+        array.set(delta20,j,f_delta_covered(leg.values,20,coverage20))
+    if bondOK
+        bondDay := day
+    f_push(levels,bondOK ? (v1+v3+v5)/3 : na,CAP)
+    f_push(slopes,bondOK ? v5-v1 : na,CAP)
+    f_push(bellies,bondOK ? math.abs(f_belly(v1,v3,v5)) : na,CAP)
+    f_push(signedBellies,bondOK ? f_belly(v1,v3,v5) : na,CAP)
+    for j = 0 to 2
+        Ledger g = array.get(groups,j)
+        float value = bondOK ? (array.get(incoming,j*2)+array.get(incoming,j*2+1))/2 : na
+        f_push(g.values,value,CAP)
+        float w = f_delta_covered(g.values,5,coverage5)
+        float m = f_delta_covered(g.values,20,coverage20)
+        array.set(group5,j,w)
+        array.set(group20,j,m)
+        int candidate = 0
+        if bondOK and not na(w) and not na(m)
+            candidate := 1
+            if m <= -noise20
+                candidate := w <= -noise5 ? 2 : 4
+            else if m >= noise20
+                candidate := w >= noise5 ? 3 : 5
+        array.set(groupRuns,j,nextRun(candidate,array.get(groupStates,j),array.get(groupRuns,j)))
+        array.set(groupStates,j,candidate)
+    // Ba ngưỡng trên cùng cohort: chỉ đọc mỗi Δ tenor một lần.
+    int n = 0
+    int dw0 = 0
+    int dw1 = 0
+    int dw2 = 0
+    int uw0 = 0
+    int uw1 = 0
+    int uw2 = 0
+    int dm0 = 0
+    int dm1 = 0
+    int dm2 = 0
+    int um0 = 0
+    int um1 = 0
+    int um2 = 0
+    int gd0 = 0
+    int gd1 = 0
+    int gd2 = 0
+    int gu0 = 0
+    int gu1 = 0
+    int gu2 = 0
+    for j = 0 to 5
+        float w = array.get(delta5,j)
+        float m = array.get(delta20,j)
+        bool hasWeek = not na(w)
+        bool hasMonth = not na(m)
+        n += hasWeek and hasMonth ? 1 : 0
+        if hasWeek
+            dw0 += w <= -noise5*0.75 ? 1 : 0
+            dw1 += w <= -noise5*1.0 ? 1 : 0
+            dw2 += w <= -noise5*1.25 ? 1 : 0
+            uw0 += w >= noise5*0.75 ? 1 : 0
+            uw1 += w >= noise5*1.0 ? 1 : 0
+            uw2 += w >= noise5*1.25 ? 1 : 0
+        if hasMonth
+            dm0 += m <= -noise20*0.75 ? 1 : 0
+            dm1 += m <= -noise20*1.0 ? 1 : 0
+            dm2 += m <= -noise20*1.25 ? 1 : 0
+            um0 += m >= noise20*0.75 ? 1 : 0
+            um1 += m >= noise20*1.0 ? 1 : 0
+            um2 += m >= noise20*1.25 ? 1 : 0
+    for j = 0 to 2
+        float m = array.get(group20,j)
+        if not na(m)
+            gd0 += m <= -noise20*0.75 ? 1 : 0
+            gd1 += m <= -noise20*1.0 ? 1 : 0
+            gd2 += m <= -noise20*1.25 ? 1 : 0
+            gu0 += m >= noise20*0.75 ? 1 : 0
+            gu1 += m >= noise20*1.0 ? 1 : 0
+            gu2 += m >= noise20*1.25 ? 1 : 0
+    for k = 0 to 2
+        int dw = k == 0 ? dw0 : k == 1 ? dw1 : dw2
+        int uw = k == 0 ? uw0 : k == 1 ? uw1 : uw2
+        int dm = k == 0 ? dm0 : k == 1 ? dm1 : dm2
+        int um = k == 0 ? um0 : k == 1 ? um1 : um2
+        int gd = k == 0 ? gd0 : k == 1 ? gd1 : gd2
+        int gu = k == 0 ? gu0 : k == 1 ? gu1 : gu2
+        int candidate = bondOK ? environment(n,dm,um,gd,gu,dw,uw) : 0
+        array.set(runs,k,nextRun(candidate,array.get(states,k),array.get(runs,k)))
+        array.set(states,k,candidate)
+        if k == 1
+            dn5 := dw
+            up5 := uw
+            dn20 := dm
+            up20 := um
+            if array.get(runs,k) >= 3
+                confirmed := candidate
+                if array.get(runs,k) == 3
+                    confirmedDay := day
+    if array.get(states,1) != 0
+        eligibleCount += 1
+        if na(stressStart)
+            stressStart := day
+        agreementCount += array.get(states,0) == array.get(states,1) and array.get(states,1) == array.get(states,2) ? 1 : 0
+    f_push_int(stateHistory,array.get(states,1),CAP)
+    processed := time
+
+// Sequential episode outcomes, evaluated only when each horizon has matured.
+var array<Outcome> outcomes = array.new<Outcome>()
+var array<Episode> episodes = array.new<Episode>()
+var array<int> lastEntries = array.new_int(3,na)
+var array<int> auditDayStates = array.new_int(7,0)
+var array<int> auditDayAgreement = array.new_int(7,0)
+var int auditIndex = 0
+var int auditFirst = na
+var int auditLast = na
+if barstate.isfirst and evidenceView == "Nghiên cứu"
+    for j = 0 to 62
+        array.push(outcomes,Outcome.new(array.new_float(),array.new_float(),array.new_float()))
+    for k = 0 to 2
+        array.push(episodes,Episode.new())
+if commit and evidenceView == "Nghiên cứu"
+    auditIndex += 1
+    auditFirst := na(auditFirst) ? day : auditFirst
+    auditLast := day
+    int observedState = array.get(states,1)
+    if observedState > 0
+        array.set(auditDayStates,observedState,array.get(auditDayStates,observedState)+1)
+        if array.get(states,0) == observedState and array.get(states,2) == observedState
+            array.set(auditDayAgreement,observedState,array.get(auditDayAgreement,observedState)+1)
+    for k = 0 to 2
+        Episode ep = array.get(episodes,k)
+        if not na(ep.startIndex)
+            int elapsed = auditIndex-ep.startIndex
+            int hidx = elapsed == 5 ? 0 : elapsed == 10 ? 1 : elapsed == 20 ? 2 : -1
+            if hidx >= 0
+                float change = f_delta_covered(levels,elapsed,elapsed == 5 ? coverage5 : elapsed == 10 ? coverage10 : coverage20)
+                if not na(change)
+                    Outcome o = array.get(outcomes,sampleSlot(k,ep.state,hidx))
+                    array.push(o.changes,change)
+                    // Both endpoints in early period; boundary-crossing windows go in neither period.
+                    int splitDate = timestamp(TZ,2023,1,1,0,0)
+                    if day < splitDate
+                        array.push(o.early,change)
+                    else if ep.sourceDate >= splitDate
+                        array.push(o.late,change)
+                else
+                    ep.invalid += 1
+            if elapsed >= 20
+                ep.startIndex := na
+        int st = array.get(states,k)
+        int run = array.get(runs,k)
+        if st > 0 and run == 3
+            if canEnter(st,run,auditIndex,array.get(lastEntries,k))
+                ep.startIndex := auditIndex
+                ep.sourceDate := day
+                ep.state := st
+                ep.entered += 1
+                array.set(lastEntries,k,auditIndex)
+            else
+                ep.overlapSkipped += 1
+
+// Δ1/60 chỉ phục vụ ảnh và gate; không cần lặp việc trên mọi bước lịch sử.
+if barstate.islast
+    for j = 0 to 5
+        Ledger leg = array.get(bond,j)
+        array.set(delta1,j,f_delta_covered(leg.values,1,coverage1))
+        array.set(delta60,j,f_delta_covered(leg.values,60,coverage60))
+
+// Chỉ vẽ ô cohort hợp lệ đã đóng; linebr giữ khoảng trống trên ngày thiếu và nến mở.
+bool plotReady = barstate.isconfirmed and bondOK
+plot(plotReady ? f_tail(array.get(bond,0).values,0) : na,"1Y (%)",color.gray,style=plot.style_linebr)
+plot(plotReady ? f_tail(array.get(bond,1).values,0) : na,"2Y (%)",color.blue,2,style=plot.style_linebr)
+plot(plotReady ? f_tail(array.get(bond,2).values,0) : na,"3Y (%)",color.orange,style=plot.style_linebr)
+plot(plotReady ? f_tail(array.get(bond,3).values,0) : na,"5Y (%)",color.green,2,style=plot.style_linebr)
+plot(plotReady ? f_tail(array.get(bond,4).values,0) : na,"7Y (%)",color.purple,style=plot.style_linebr)
+plot(plotReady ? f_tail(array.get(bond,5).values,0) : na,"10Y (%)",color.red,2,style=plot.style_linebr)
+
+// Trình bày: Báo cáo phổ thông 10 dòng; mọi bằng chứng kỹ thuật ở trang riêng.
+const color HEAD = #192632
+const color BOND = #223443
+const color TX = #2B3443
+const color INK = #EEF2F7
+const color MUTED = #C5CED8
+const color WARN = #54462F
+string publicFont = textSize == "Nhỏ" ? size.small : size.normal
+var table bulletin = evidenceView == "Báo cáo" ? table.new(position.top_left,1,11,bgcolor=HEAD,frame_color=HEAD,frame_width=1) : na
+var table detail = evidenceView == "Chi tiết" ? table.new(position.top_left,1,15,bgcolor=HEAD,frame_color=HEAD,frame_width=1) : na
+var table research = evidenceView == "Nghiên cứu" ? table.new(position.top_left,6,14,bgcolor=HEAD,frame_color=HEAD,frame_width=1) : na
+
+put(table t, int row, string message, color bg) =>
+    table.cell(t,0,row+1,message,text_color=INK,bgcolor=bg,text_size=size.small,text_halign=text.align_left)
+
+rc(int col, int row, string message, color bg) =>
+    table.cell(research,col,row+1,message,text_color=INK,bgcolor=bg,text_size=size.small,text_halign=text.align_left)
+
+if barstate.isfirst and evidenceView == "Nghiên cứu"
+    table.merge_cells(research,0,0,5,0)
+    table.cell(research,0,0," ",bgcolor=HEAD,text_size=size.small)
+    bool grid = researchPage == "Phân bố 20P" or researchPage == "Tỷ lệ 20P" or researchPage == "Độ nhạy trung bình" or researchPage == "Trước / từ 2023" or researchPage == "Độ bền giai đoạn"
+    for row = 0 to 12
+        if not grid or row < 2 or row > 8
+            table.merge_cells(research,0,row+1,5,row+1)
+
+currentQA() =>
+    bool windows = true
+    bool daily = true
+    for j = 0 to 5
+        windows := windows and not na(array.get(delta5,j)) and not na(array.get(delta20,j)) and not na(array.get(delta60,j))
+        daily := daily and not na(array.get(delta1,j))
+    float lev = f_tail(levels,0)
+    float slp = f_tail(slopes,0)
+    float bel = f_tail(bellies,0)
+    float p = f_pressure(f_rank(levels,lev,REF,1),f_rank(slopes,slp,REF,1),f_rank(bellies,bel,REF,1),slp)
+    float old = f_pressure_ref(levels,slopes,bellies,f_tail(levels,20),f_tail(slopes,20),f_tail(bellies,20),21)
+    bool core = bondOK and ageOK(f_age(f_day(timenow),bondDay),5) and windows and array.get(states,1) != 0 and not na(f_delta(levels,20)) and not na(f_rank(levels,lev,LONG_REF,1)) and not na(p) and not na(old) and testCount == EXPECTED_TESTS
+    qaStatus(core,daily)
+
+bondWindowSummary(int horizon) =>
+    int start = f_tail_int(clock,horizon)
+    int finish = f_tail_int(clock,0)
+    int slots = horizon+1
+    int valid = f_valid_count(levels,slots,0)
+    bool ready = bondOK and not na(start) and not na(finish) and windowOK(valid,slots,0,finish-start)
+    string answer = str.tostring(horizon) + "P " + f_date(start) + "→" + f_date(finish) + " · COVER " + str.tostring(valid) + "/" + str.tostring(slots)
+    if ready
+        float lev = f_delta(levels,horizon)
+        ready := not na(lev)
+        for j = 0 to 2
+            Ledger g = array.get(groups,j)
+            ready := ready and not na(f_delta(g.values,horizon))
+        if ready
+            answer += " · LEVEL " + signed(lev) + "bp · NGẮN/TRUNG/DÀI "
+            for j = 0 to 2
+                Ledger g = array.get(groups,j)
+                answer += (j > 0 ? "/" : "") + signed(f_delta(g.values,horizon))
+            answer += "bp"
+    if not ready
+        answer += " · THIẾU CỬA SỔ HỢP LỆ"
+    answer
+
+// Base ×1 only: compare the current label with other labels selected by the
+// same 3-bar confirmation and global >20-bar exclusion rule. Descriptive
+// selected-episode peer group, not an unconditional market rate or forecast.
+peerSummary(array<Outcome> ledgers, int state, int horizonIndex) =>
+    array<float> peers = array.new_float()
+    for s = 1 to 6
+        if s != state
+            Outcome candidate = array.get(ledgers,sampleSlot(1,s,horizonIndex))
+            int n = array.size(candidate.changes)
+            if n > 0
+                for j = 0 to n - 1
+                    array.push(peers,array.get(candidate.changes,j))
+    [array.size(peers),array.size(peers) > 0 ? array.median(peers) : float(na)]
+
+peerLine(array<Outcome> ledgers, int state, int horizonIndex) =>
+    Outcome own = array.get(ledgers,sampleSlot(1,state,horizonIndex))
+    int n = array.size(own.changes)
+    [peerN,peerMedian] = peerSummary(ledgers,state,horizonIndex)
+    float ownMedian = n > 0 ? array.median(own.changes) : na
+    str.tostring(horizonIndex == 0 ? 5 : horizonIndex == 1 ? 10 : 20) + "P · S" + str.tostring(state) + " n=" + str.tostring(n) + " TV " + signed(ownMedian) + "bp · CÁC NHÃN KHÁC n=" + str.tostring(peerN) + " TV " + signed(peerMedian) + "bp · CHÊNH TV " + signed(ownMedian-peerMedian) + "bp"
+
+if barstate.islast
+    string qa = currentQA()
+    int ageBond = f_age(f_day(timenow),bondDay)
+    bool fresh = bondOK and ageOK(ageBond,5)
+    bool ready = qa == "PASS"
+    int st = array.get(states,1)
+    int run = array.get(runs,1)
+    float lev = f_tail(levels,0)
+    float slp = f_tail(slopes,0)
+    float bel = f_tail(bellies,0)
+    float levMove = f_delta(levels,20)
+    float slopeMove = f_delta(slopes,20)
+    float y2 = f_tail(array.get(bond,1).values,0)
+    float y5 = f_tail(array.get(bond,3).values,0)
+    float y10 = f_tail(array.get(bond,5).values,0)
+    string quality = ready ? "ĐỦ DỮ LIỆU" : not ageOK(ageBond,5) ? "NGUỒN ĐÃ CŨ / THIẾU" : "CHƯA ĐỦ DỮ LIỆU"
+    if evidenceView == "Báo cáo"
+        array<string> lines = array.from(
+          " ",
+          "Lợi suất trái phiếu Chính phủ",
+          f_date(bondDay) + " · " + quality,
+          f_public_evidence(st,run,delta20,noise20,ready),
+          f_public_evidence_status(st,run,dn20,up20,ready),
+          "5 phiên: " + f_public_breadth_text(dn5,up5,ready,noise5),
+          "10 năm " + (fresh ? num(y10,"0.0000")+"%" : "—") + " · 20 phiên " + (ready ? signed(array.get(delta20,5))+" bp" : "—"),
+          "2 năm " + (fresh ? num(y2,"0.0000")+"%" : "—") + " · 5 năm " + (fresh ? num(y5,"0.0000")+"%" : "—"),
+          f_public_gap(slp,fresh),
+          "Trung bình 2/5/10 năm " + (fresh ? num(lev,"0.0000")+"%" : "—") + " · 20 phiên " + (ready ? signed(levMove)+" bp" : "—"),
+          "1 bp = 0,01 điểm % · phiên = nến ngày đóng · không dự báo")
+        for row = 0 to 10
+            table.cell(bulletin,0,row,array.get(lines,row),text_color=INK,bgcolor=row < 4 ? (ready ? HEAD : WARN) : BOND,text_size=row==3 ? size.large : row<3 or row==10 ? size.small : publicFont,text_halign=text.align_left)
+    if evidenceView == "Chi tiết"
+        table.cell(detail,0,0," ",bgcolor=HEAD,text_size=size.small)
+        string source = "Nguồn " + f_date(bondDay) + " · " + bondQA + " · tuổi " + str.tostring(ageBond) + "/5d"
+        put(detail,0,"NEW 3.1 · " + technicalPage + " · BUILD 20261214-02",HEAD)
+        put(detail,1,source + " · GATE " + qa,ready ? BOND : WARN)
+        if technicalPage == "Tổng quan"
+            float lr = f_rank(levels,lev,REF,1)
+            float sr = f_rank(slopes,slp,REF,1)
+            float br = f_rank(bellies,bel,REF,1)
+            float longRank = f_rank(levels,lev,LONG_REF,1)
+            float pressure = f_pressure(lr,sr,br,slp)
+            float oldNow = f_pressure_ref(levels,slopes,bellies,lev,slp,bel,21)
+            float oldOld = f_pressure_ref(levels,slopes,bellies,f_tail(levels,20),f_tail(slopes,20),f_tail(bellies,20),21)
+            put(detail,2,"ĐÃ XỬ LÝ " + str.tostring(processedSlots) + "P từ " + f_date(firstProcessedDay) + " · TEST " + str.tostring(testCount) + "/" + str.tostring(EXPECTED_TESTS),BOND)
+            put(detail,3,"LEVEL " + num(lev,"0.0000") + "% · Δ20 " + signed(levMove) + "bp · R252 " + num(lr,"0.0") + " / R756 " + num(longRank,"0.0"),BOND)
+            put(detail,4,"10Y−2Y " + signed(slp*100) + "bp · " + f_shape(slp) + " · Δ20 " + signed(slopeMove) + "bp · R252 " + num(sr,"0.0"),BOND)
+            put(detail,5,"Belly5Y " + signed(f_tail(signedBellies,0)) + "bp · Δ20 " + signed(f_bp_difference(signedBellies,20)) + "bp · R|belly| " + num(br,"0.0"),BOND)
+            put(detail,6,"Dốc/năm 2−5Y " + num(fresh ? (y5-y2)/3*100 : na,"0.0") + " · 5−10Y " + num(fresh ? (y10-y5)/5*100 : na,"0.0") + " bp/năm",BOND)
+            array<float> moves = array.new_float()
+            for j = 0 to 5
+                if not na(array.get(delta20,j))
+                    array.push(moves,array.get(delta20,j))
+            put(detail,7,"Phân tán Δ20 sáu kỳ hạn " + num(array.size(moves)==6 ? array.stdev(moves,true) : na,"0.0") + "bp",BOND)
+            put(detail,8,"CHỈ SỐ QUY ƯỚC " + num(pressure,"0.0") + "/100 · Δ20 " + signed(pressure-oldOld) + " · KHÔNG XÁC SUẤT",TX)
+            put(detail,9,"Δ20 = GIÁ TRỊ " + signed(oldNow-oldOld) + " + MỐC " + signed(pressure-oldNow) + " · refs " + num(oldNow,"0.0") + "/" + num(oldOld,"0.0"),TX)
+        else if technicalPage == "Kỳ hạn & nhóm"
+            put(detail,2,"Kỳ hạn: lợi suất% · Δ1 / Δ5 / Δ20 / Δ60 (bp)",HEAD)
+            array<string> names = array.from("1Y","2Y","3Y","5Y","7Y","10Y")
+            for j = 0 to 5
+                Ledger leg = array.get(bond,j)
+                put(detail,3+j,array.get(names,j) + " " + num(f_tail(leg.values,0),"0.0000") + "% · " + signed(array.get(delta1,j)) + " / " + signed(array.get(delta5,j)) + " / " + signed(array.get(delta20,j)) + " / " + signed(array.get(delta60,j)),BOND)
+            put(detail,9,"Rộng 5P ↓" + str.tostring(dn5) + " ↑" + str.tostring(up5) + " · 20P ↓" + str.tostring(dn20) + " ↑" + str.tostring(up20) + "/6 · biên " + num(noise5,"0.0") + "/" + num(noise20,"0.0") + "bp",TX)
+            for j = 0 to 2
+                put(detail,10+j,(j==0 ? "Ngắn1−2Y" : j==1 ? "Trung3−5Y" : "Dài7−10Y") + " · Δ5 " + signed(array.get(group5,j)) + " / Δ20 " + signed(array.get(group20,j)) + "bp · S" + str.tostring(array.get(groupStates,j)) + ":" + str.tostring(array.get(groupRuns,j)),TX)
+            string evolution = "Nhóm 5P trước→nay "
+            for j = 0 to 2
+                evolution += (j>0 ? " | " : "") + signed(historicalDelta(array.get(groups,j).values,5,5)) + "→" + signed(array.get(group5,j))
+            put(detail,13,evolution+"bp",TX)
+        else if technicalPage == "Vị trí từng kỳ hạn"
+            put(detail,2,"Midrank riêng: 252 / 756 phiên · bỏ hiện tại · đủ90%",HEAD)
+            array<string> tenorNames = array.from("1","2","3","5","7","10")
+            for j = 0 to 5
+                History h = array.get(bond,j).values
+                [r252,r756] = f_tenor_rank_pair(h,fresh ? f_tail(h,0) : float(na))
+                put(detail,3+j,array.get(tenorNames,j)+" năm · "+num(fresh ? f_tail(h,0) : float(na),"0.0000")+"% · "+num(r252,"0.0")+" / "+num(r756,"0.0"),BOND)
+            put(detail,9,"Thang0–100: vị trí trong lịch sử cùng kỳ hạn, không xác suất",HEAD)
+            put(detail,10,"NA nếu giá hiện tại thiếu hoặc cửa sổ chưa đủ90%",WARN)
+            put(detail,11,"Không dùng rank Level để khẳng định đường ngắn neo cao",HEAD)
+        else if technicalPage == "Đóng góp & tập trung"
+            [part2,part5,part10,totalPart] = f_level_parts(ready ? array.get(delta20,1) : float(na),ready ? array.get(delta20,3) : float(na),ready ? array.get(delta20,5) : float(na))
+            [topRatio,topMax,topSum,topNames,topTies] = f_concentration(ready ? delta20 : array.new_float(6,na))
+            put(detail,2,"ĐÓNG GÓP ΔLEVEL20 · số học 2/5/10 năm",HEAD)
+            put(detail,3,"2 năm Δ/3 "+signed(part2)+" bp · 5 năm Δ/3 "+signed(part5)+" bp",BOND)
+            put(detail,4,"10 năm Δ/3 "+signed(part10)+" bp · cộng "+signed(totalPart)+" bp",BOND)
+            put(detail,5,"ΔLEVEL20 "+signed(ready ? levMove : float(na))+" bp · lệch tổng "+num(totalPart-levMove,"0.000000"),BOND)
+            put(detail,6,"TẬP TRUNG |Δ20| · sáu kỳ hạn",HEAD)
+            put(detail,7,"Top1 "+f_pct(topRatio*100)+" · dẫn đầu "+topNames+" năm"+(topTies>1 ? " (đồng hạng "+str.tostring(topTies)+")" : ""),BOND)
+            put(detail,8,"Max |Δ| "+num(topMax,"0.000")+" / tổng |Δ| "+num(topSum,"0.000")+" bp",BOND)
+            put(detail,9,"Top1 tính trước làm tròn; tổng0 hoặc thiếu → NA",HEAD)
+            put(detail,10,"Khác độ rộng qua biên và đóng góp Level; không quy kết nguyên nhân",WARN)
+            put(detail,11,"Không đặt ngưỡng 'cao/thấp' cho chỉ số tập trung",HEAD)
+        else if technicalPage == "Tầng bằng chứng"
+            put(detail,2,"1 · QUAN SÁT20: "+f_public_breadth_text(dn20,up20,ready,noise20),BOND)
+            put(detail,3,"QUAN SÁT5: "+f_public_breadth_text(dn5,up5,ready,noise5),BOND)
+            put(detail,4,"2 · NHÃN HIỆN TẠI: "+(ready ? "S"+str.tostring(st)+" · "+str.tostring(run)+" phiên" : "Chưa đủ dữ liệu"),HEAD)
+            put(detail,5,"Xác nhận≥3: "+(ready and currentConfirmed(st,run) ? "Đã xác nhận" : "Chưa xác nhận"),HEAD)
+            put(detail,6,"3 · ĐỒNG THUẬN: "+f_threshold_agreement(array.get(states,0),st,array.get(states,2),ready),HEAD)
+            put(detail,7,"Ngưỡng ×0.75 / ×1 / ×1.25; đồng thuận không là xác nhận",HEAD)
+            put(detail,8,"4 · DỮ LIỆU: "+qa+" · nguồn "+bondQA,ready ? BOND : WARN)
+            put(detail,9,"Mẫu lịch sử: xem Nghiên cứu; không tính Episode tại Chi tiết",HEAD)
+            put(detail,10,"Mẫu đủ không xác nhận hiện tại; nhãn xác nhận không bảo đảm mẫu đủ",WARN)
+            put(detail,11,"Không dự báo chu kỳ hay quy kết nhân quả từ các tầng này",HEAD)
+        else
+            put(detail,2,"ĐÃ XỬ LÝ " + str.tostring(processedSlots) + "P từ " + f_date(firstProcessedDay) + " · TEST " + str.tostring(testCount) + "/" + str.tostring(EXPECTED_TESTS),BOND)
+            put(detail,3,"S" + str.tostring(st) + ":" + str.tostring(run) + "P · " + stateText(st) + " · " + (currentConfirmed(st,run) ? "ĐÃ XN" : "CHƯA XN"),HEAD)
+            put(detail,4,"XN gần nhất S" + str.tostring(confirmed) + " ngày " + f_date(confirmedDay) + " · 5 bước trước S" + str.tostring(f_tail_int(stateHistory,5)),HEAD)
+            string sensitivity = "×0.75 / ×1 / ×1.25: "
+            for k = 0 to 2
+                sensitivity += (k>0 ? " | " : "") + "S" + str.tostring(array.get(states,k)) + ":" + str.tostring(array.get(runs,k))
+            put(detail,5,sensitivity + " · ổn định " + str.tostring(stability(array.get(states,0),st,array.get(states,2),array.get(runs,0),run,array.get(runs,2))),HEAD)
+            put(detail,6,f_curve_motion(levMove,slopeMove,noise20),HEAD)
+            put(detail,7,"Cover 5/10/20/60P " + str.tostring(coverage5) + "/6 · " + str.tostring(coverage10) + "/11 · " + str.tostring(coverage20) + "/21 · " + str.tostring(coverage60) + "/61",HEAD)
+            put(detail,8,"REF252 " + str.tostring(f_valid_count(levels,REF,1)) + "/252 · REF756 " + str.tostring(f_valid_count(levels,LONG_REF,1)) + "/756 · đồng nhãn " + str.tostring(agreementCount) + "/" + str.tostring(eligibleCount),HEAD)
+            put(detail,9,"Ngày nguồn ≠ ngày công bố · giữ NA · 6/6 cohort",HEAD)
+            for k = 0 to 2
+                int h = k==0 ? 5 : k==1 ? 20 : 60
+                put(detail,10+k,str.tostring(h)+"P " + f_date(f_tail_int(clock,h)) + "→" + f_date(f_tail_int(clock,0)),HEAD)
+    if evidenceView == "Nghiên cứu"
+        bool grid = researchPage == "Phân bố 20P" or researchPage == "Tỷ lệ 20P" or researchPage == "Độ nhạy trung bình" or researchPage == "Trước / từ 2023" or researchPage == "Độ bền giai đoạn"
+        int total20 = 0
+        for state = 1 to 6
+            total20 += array.size(array.get(outcomes,sampleSlot(1,state,2)).changes)
+        rc(0,0,researchPage + (researchPage=="Độ bền giai đoạn" ? " · mốc 01/01/2023" : "") + " · BASE ×1 · n20P=" + str.tostring(total20),HEAD)
+        rc(0,1,f_date(auditFirst)+"→"+f_date(auditLast)+" · "+str.tostring(processedSlots)+" bước · GATE "+qa,ready ? BOND : WARN)
+        if grid
+            array<string> heads = researchPage == "Phân bố 20P" ? array.from("Trạng thái","n","Q25","Trung vị","Q75","Mẫu") : researchPage == "Tỷ lệ 20P" ? array.from("Trạng thái","n","Giảm %","Đi ngang %","Tăng %","Mẫu") : researchPage == "Độ nhạy trung bình" ? array.from("Trạng thái","n","TB","Bỏ 1 thấp","Bỏ 1 cao","Mẫu") : researchPage == "Độ bền giai đoạn" ? array.from("Trạng thái","Trước n/TV","Từ n/TV","ΔTV","Hướng TV","Giao n") : array.from("Trạng thái","Trước n","Trước TV","Từ n","Từ TV","Giao năm n")
+            for col = 0 to 5
+                rc(col,2,array.get(heads,col),HEAD)
+            for state = 1 to 6
+                Outcome o = array.get(outcomes,sampleSlot(1,state,2))
+                int n = array.size(o.changes)
+                color bg = n<10 ? WARN : BOND
+                rc(0,2+state,f_short_state(state)+(n<10 ? " *" : ""),bg)
+                if researchPage == "Độ bền giai đoạn"
+                    int nEarly = array.size(o.early)
+                    int nLate = array.size(o.late)
+                    float mEarly = f_quantile7(o.early,0.5)
+                    float mLate = f_quantile7(o.late,0.5)
+                    rc(1,2+state,str.tostring(nEarly)+" / "+signed(mEarly)+(nEarly<10 ? " *" : ""),nEarly<10 ? WARN : BOND)
+                    rc(2,2+state,str.tostring(nLate)+" / "+signed(mLate)+(nLate<10 ? " *" : ""),nLate<10 ? WARN : BOND)
+                    rc(3,2+state,signed(mLate-mEarly),bg)
+                    rc(4,2+state,f_persistence(nEarly,mEarly,nLate,mLate,noise20),nEarly<10 or nLate<10 ? WARN : BOND)
+                    rc(5,2+state,str.tostring(n-nEarly-nLate),bg)
+                else if researchPage == "Trước / từ 2023"
+                    rc(1,2+state,str.tostring(array.size(o.early))+(array.size(o.early)<10 ? " *" : ""),array.size(o.early)<10 ? WARN : BOND)
+                    rc(2,2+state,signed(f_quantile7(o.early,0.5)),bg)
+                    rc(3,2+state,str.tostring(array.size(o.late))+(array.size(o.late)<10 ? " *" : ""),array.size(o.late)<10 ? WARN : BOND)
+                    rc(4,2+state,signed(f_quantile7(o.late,0.5)),bg)
+                    rc(5,2+state,str.tostring(n-array.size(o.early)-array.size(o.late)),bg)
+                else
+                    rc(1,2+state,str.tostring(n),bg)
+                    rc(5,2+state,n==0 ? "Chưa có" : n<10 ? "Mỏng" : "n≥10",bg)
+                    if researchPage == "Phân bố 20P"
+                        rc(2,2+state,signed(f_quantile7(o.changes,0.25)),bg)
+                        rc(3,2+state,signed(f_quantile7(o.changes,0.50)),bg)
+                        rc(4,2+state,signed(f_quantile7(o.changes,0.75)),bg)
+                    else if researchPage == "Tỷ lệ 20P"
+                        [dn,flat,up] = f_rate3(o.changes,noise20)
+                        rc(2,2+state,f_pct(dn),bg)
+                        rc(3,2+state,f_pct(flat),bg)
+                        rc(4,2+state,f_pct(up),bg)
+                    else
+                        [lo,hi] = f_extreme_means(o.changes)
+                        rc(2,2+state,signed(n>0 ? array.avg(o.changes) : na),bg)
+                        rc(3,2+state,signed(lo),bg)
+                        rc(4,2+state,signed(hi),bg)
+            string definition = researchPage=="Phân bố 20P" ? "Q25 / trung vị / Q75: nội suy type7 · đơn vị bp" : researchPage=="Tỷ lệ 20P" ? "Giảm≤−"+num(noise20,"0.0")+"; tăng≥+"+num(noise20,"0.0")+"bp; giữa là |Δ|<biên" : researchPage=="Độ nhạy trung bình" ? "Bỏ đúng 1 thấp HOẶC 1 cao; hai trung bình riêng, không trim đôi" : researchPage=="Độ bền giai đoạn" ? "Hướng TV: giảm≤−"+num(noise20,"0.#")+"; tăng≥+"+num(noise20,"0.#")+" bp; còn lại đi ngang" : "Trước/từ 01/01/2023: n và trung vị; cửa sổ giao năm ở cột riêng"
+            rc(0,9,definition,HEAD)
+            rc(0,10,researchPage=="Độ bền giai đoạn" or researchPage=="Trước / từ 2023" ? "* n<10 RIÊNG TỪNG GIAI ĐOẠN: mẫu mỏng; ưu tiên thiếu mẫu" : "* n tổng<10: mẫu mỏng · không phải ngưỡng ý nghĩa thống kê",WARN)
+            rc(0,11,"ΔLEVEL 20P sau xác nhận ngày3 · cách đợt>20P · coverage≥80%",HEAD)
+            rc(0,12,"Mô tả mẫu đã chọn · không dự báo, không là lợi nhuận trái phiếu",HEAD)
+        else if researchPage == "5/10/20 & đối chứng"
+            bool comparable = ready and currentConfirmed(st,run)
+            rc(0,2,"Hiện tại S"+str.tostring(st)+":"+str.tostring(run)+"P · "+(comparable ? "ĐỦ ĐỂ ĐỐI CHIẾU NHÃN" : "CHƯA ĐỦ ĐỂ ĐỐI CHIẾU NHÃN"),comparable ? HEAD : WARN)
+            for k = 0 to 2
+                string factor = k==0 ? "×0.75" : k==1 ? "×1" : "×1.25"
+                Outcome a = array.get(outcomes,sampleSlot(k,st,0))
+                Outcome b = array.get(outcomes,sampleSlot(k,st,1))
+                Outcome c = array.get(outcomes,sampleSlot(k,st,2))
+                rc(0,3+k*2,comparable ? factor+" · 5P "+outcomeText(a)+" | 10P "+outcomeText(b) : factor+" · —",BOND)
+                rc(0,4+k*2,comparable ? "20P "+outcomeText(c) : "—",BOND)
+            for hidx = 0 to 2
+                rc(0,9+hidx,comparable ? peerLine(outcomes,st,hidx) : "Không đối chiếu S0 / nhãn chưa xác nhận / dữ liệu chưa đủ",HEAD)
+            rc(0,12,"Đối chứng là các nhãn khác cùng quy tắc chọn đợt, không là toàn thị trường",WARN)
+        else
+            rc(0,2,"Ngày3 nhận đợt; cách>20P · chỉ số cửa sổ, không là dự báo",HEAD)
+            for k = 0 to 2
+                Episode ep = array.get(episodes,k)
+                rc(0,3+k,"×"+(k==0 ? "0.75" : k==1 ? "1" : "1.25")+" nhận "+str.tostring(ep.entered)+" · bỏ chồng "+str.tostring(ep.overlapSkipped)+" · chờ "+(na(ep.startIndex)?"0":"1")+" · lỗi "+str.tostring(ep.invalid),BOND)
+            rc(0,6,"Cửa sổ lỗi: endpoint thiếu hoặc cover<80%; đếm từng 5/10/20P",WARN)
+            rc(0,7,"Không chồng lấn≠độc lập · ba ngưỡng không cộng n · vintage hiện có",WARN)
+            rc(0,8,"TEST "+str.tostring(testCount)+"/"+str.tostring(EXPECTED_TESTS)+" · nguồn "+f_date(bondDay)+" · QA "+bondQA,HEAD)
+            rc(0,9,"Cửa sổ giao 2023 không vào hai giai đoạn · n<10 cần thận trọng",HEAD)
+            rc(0,10,bondWindowSummary(5),BOND)
+            rc(0,11,bondWindowSummary(10),BOND)
+            rc(0,12,bondWindowSummary(20),BOND)
