@@ -1,11 +1,21 @@
 # Changelog
 
+## FINAL4.0 R7 — 2026-12-14
+
+- Một Pine v 6 từ NEW3.1; ba mode Báo cáo/Phân tích/Nghiên cứu, tiền tệ tùy chọn mặc địnhOFF.
+- Path 20 nghiêm 21/21, tám gap, D20 tái định giá, QA hai endpoint tiền tệ; phân biệt vùng giữa của rank với nhãn phân hóa.
+- Historical Analogs theo ba khoảng cách công khai và input ngày đích; chọn trước outcome, cách>20 slot, giữNA.
+- Transition ghi đúng ngày xác nhận 3, reset thiếu, matrix 6×6, interval hoàn tất có censoring và denominator ứng viên đã giải quyết.
+- Native series/dates và ring chỉ dùng render ở 841 bar cuối; QA/model/diffs/Episode/archive vẫn toàn lịch sử. Sáu plot giữ toàn chart, nến mởNA.
+- Native R7 có các lượt Basic full 4.540/131 đạt ở ba mode; có timeout/retry, xem VALIDATION. Regression cùng exactSHA và giải thích precision group/Pine 9 trong docs.
+- Phát hành qua nhánh riêng từ 11 ff 8 ad, không merge main hoặc publish chỉ báo. Không đưa feedCSV/ảnh tài khoản lên repo.
+
 ## NEW 2.1 — 2026-09-24
 
 ### Added (so với NEW 2.0)
-- Độ cong 5Y **có dấu**: `100 × [y5 − (0,625×y2 + 0,375×y10)]` bp, kèm Δ20P.
+- Độ cong 5Y **có dấu**: `100 × [y5 − (0,625×y2 + 0,375×y10)]` bp, kèm Δ 20P.
 - Độ dốc từng đoạn 2–5Y và 5–10Y theo kỳ hạn danh nghĩa (bp/năm).
-- Độ lệch chuẩn dân số của sáu Δ20P (độ phân tán biến động).
+- Độ lệch chuẩn dân số của sáu Δ 20P (độ phân tán biến động).
 - Nhãn động học level/slope có hướng chỉ khi cả hai trị tuyệt đối ≥ biên 20P.
 - Đối chứng trung vị đợt của nhãn hiện tại so với nhãn khác, cùng quy tắc chọn đợt.
 - TEST fixture nội bộ 53 → 58.
@@ -20,7 +30,7 @@
 - `docs/new_2_1/UNVERIFIED/VN_YieldCurveLab_NEW_2_1_1_DRAFT.pine` (build `20260924-03`) chỉ sửa chữ dòng `CONFIRMED S`; **chưa biên dịch/nghiệm thu** — không dùng vận hành.
 - ⚠️ Bản nháp 03 từng dán vào Pine Editor không rõ kết quả → trước lần chạy tay tiếp theo phải kiểm build hiển thị trên layout (02 hay 03).
 
-## v3.4.0 — 2026-09-05
+## v 3.4.0 — 2026-09-05
 
 ### Added
 - Evidence package cho Bond Engine: component ranks, Pressure decomposition và 1W/1M/3M windows.

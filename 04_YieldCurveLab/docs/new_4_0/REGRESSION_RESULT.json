@@ -1,0 +1,2867 @@
+{
+  "legacyDiagnosticRetainsRenderHistory": true,
+  "bars": 2605,
+  "tolerance": 1e-08,
+  "mockAdapter": true,
+  "sourceHashes": [
+    {
+      "file": "VN_YieldCurveLab_NEW_3_1.pine",
+      "bytes": 72810,
+      "sha256": "cbda0819c8c3e63f37cb0f16f6cd19d93bf555fbd41ebd0ac04eb3ab9151ecc3"
+    },
+    {
+      "file": "VN_YieldCurveLab_NEW_4_0.pine",
+      "bytes": 120922,
+      "sha256": "e79f37d0b82a478f42a2bda081928116c10031123def04e4763c793acd0f4cc1"
+    }
+  ],
+  "views": [
+    {
+      "view": "Báo cáo",
+      "metrics": 532,
+      "comparisons": 1385860,
+      "differenceCount": 0,
+      "roundingBoundary": {
+        "count": 54,
+        "maxDifferenceBp": 1.000000082740371e-08,
+        "maxUlpBp": 3.552713678800501e-15,
+        "byMetric": {
+          "group20_0": 10,
+          "group20_1": 44
+        }
+      },
+      "differences": [],
+      "stateCounts": [
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        },
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        }
+      ],
+      "tail": [
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 0,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": null,
+          "ep0_state": null,
+          "ep0_entered": null,
+          "ep0_overlapSkipped": null,
+          "ep0_invalid": null,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": null,
+          "ep1_state": null,
+          "ep1_entered": null,
+          "ep1_overlapSkipped": null,
+          "ep1_invalid": null,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": null,
+          "ep2_state": null,
+          "ep2_entered": null,
+          "ep2_overlapSkipped": null,
+          "ep2_invalid": null,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        },
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 0,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": null,
+          "ep0_state": null,
+          "ep0_entered": null,
+          "ep0_overlapSkipped": null,
+          "ep0_invalid": null,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": null,
+          "ep1_state": null,
+          "ep1_entered": null,
+          "ep1_overlapSkipped": null,
+          "ep1_invalid": null,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": null,
+          "ep2_state": null,
+          "ep2_entered": null,
+          "ep2_overlapSkipped": null,
+          "ep2_invalid": null,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        }
+      ]
+    },
+    {
+      "view": "Nghiên cứu",
+      "metrics": 532,
+      "comparisons": 1385860,
+      "differenceCount": 0,
+      "roundingBoundary": {
+        "count": 54,
+        "maxDifferenceBp": 1.000000082740371e-08,
+        "maxUlpBp": 3.552713678800501e-15,
+        "byMetric": {
+          "group20_0": 10,
+          "group20_1": 44
+        }
+      },
+      "differences": [],
+      "stateCounts": [
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        },
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        }
+      ],
+      "tail": [
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 3,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": 1737910800000,
+          "ep0_state": 5,
+          "ep0_entered": 53,
+          "ep0_overlapSkipped": 101,
+          "ep0_invalid": 1,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": 1737824400000,
+          "ep1_state": 5,
+          "ep1_entered": 53,
+          "ep1_overlapSkipped": 100,
+          "ep1_invalid": 1,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": 1737738000000,
+          "ep2_state": 5,
+          "ep2_entered": 53,
+          "ep2_overlapSkipped": 98,
+          "ep2_invalid": 1,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        },
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 3,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": 1737910800000,
+          "ep0_state": 5,
+          "ep0_entered": 53,
+          "ep0_overlapSkipped": 101,
+          "ep0_invalid": 1,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": 1737824400000,
+          "ep1_state": 5,
+          "ep1_entered": 53,
+          "ep1_overlapSkipped": 100,
+          "ep1_invalid": 1,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": 1737738000000,
+          "ep2_state": 5,
+          "ep2_entered": 53,
+          "ep2_overlapSkipped": 98,
+          "ep2_invalid": 1,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        }
+      ]
+    }
+  ],
+  "helperFixtures": {
+    "passed": true,
+    "checks": 72,
+    "cases": [
+      {
+        "name": "q_empty_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_empty_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_empty_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_single_0",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_single_1",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_single_2",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_pair_0",
+        "expected": 2.5,
+        "actual": 2.5,
+        "passed": true
+      },
+      {
+        "name": "q_pair_1",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "q_pair_2",
+        "expected": 7.5,
+        "actual": 7.5,
+        "passed": true
+      },
+      {
+        "name": "q_unsorted_0",
+        "expected": -4,
+        "actual": -4,
+        "passed": true
+      },
+      {
+        "name": "q_unsorted_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "q_unsorted_2",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_even_0",
+        "expected": 7.5,
+        "actual": 7.5,
+        "passed": true
+      },
+      {
+        "name": "q_even_1",
+        "expected": 15,
+        "actual": 15,
+        "passed": true
+      },
+      {
+        "name": "q_even_2",
+        "expected": 22.5,
+        "actual": 22.5,
+        "passed": true
+      },
+      {
+        "name": "q_ties_0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "q_ties_1",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "q_ties_2",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "q_three_0",
+        "expected": 1.5,
+        "actual": 1.5,
+        "passed": true
+      },
+      {
+        "name": "q_three_1",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "q_three_2",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "q_negative_0",
+        "expected": -5,
+        "actual": -5,
+        "passed": true
+      },
+      {
+        "name": "q_negative_1",
+        "expected": -3,
+        "actual": -3,
+        "passed": true
+      },
+      {
+        "name": "q_negative_2",
+        "expected": -1.75,
+        "actual": -1.75,
+        "passed": true
+      },
+      {
+        "name": "q_min",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "q_max",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "q_lowInvalid",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_highInvalid",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rate0_0",
+        "expected": 40,
+        "actual": 40,
+        "passed": true
+      },
+      {
+        "name": "rate0_1",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "rate0_2",
+        "expected": 40,
+        "actual": 40,
+        "passed": true
+      },
+      {
+        "name": "rate1_0",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rate1_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate1_2",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rate2_0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate2_1",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "rate2_2",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate3_0",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "rate3_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate3_2",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate4_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rate4_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rate4_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme0_min",
+        "expected": 25,
+        "actual": 25,
+        "passed": true
+      },
+      {
+        "name": "extreme0_max",
+        "expected": -25,
+        "actual": -25,
+        "passed": true
+      },
+      {
+        "name": "extreme1_min",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "extreme1_max",
+        "expected": -10,
+        "actual": -10,
+        "passed": true
+      },
+      {
+        "name": "extreme2_min",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme2_max",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme3_min",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme3_max",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme4_min",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "extreme4_max",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "extreme5_min",
+        "expected": 34.333333333333336,
+        "actual": 34.333333333333336,
+        "passed": true
+      },
+      {
+        "name": "extreme5_max",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "extreme6_min",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "extreme6_max",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "shape0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "shape1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "shape2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "shape3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "inputFirst",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "inputLast",
+        "expected": -100,
+        "actual": -100,
+        "passed": true
+      }
+    ]
+  },
+  "new31Fixtures": {
+    "passed": true,
+    "checks": 163,
+    "cases": [
+      {
+        "name": "rank252_tenor0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rank756_tenor0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rank252_tenor1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rank756_tenor1",
+        "expected": 16.6005291005291,
+        "actual": 16.6005291005,
+        "passed": true
+      },
+      {
+        "name": "rank252_tenor2",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rank756_tenor2",
+        "expected": 49.93386243386244,
+        "actual": 49.9338624339,
+        "passed": true
+      },
+      {
+        "name": "rank252_tenor3",
+        "expected": 49.801587301587304,
+        "actual": 49.8015873016,
+        "passed": true
+      },
+      {
+        "name": "rank756_tenor3",
+        "expected": 83.26719576719577,
+        "actual": 83.2671957672,
+        "passed": true
+      },
+      {
+        "name": "rank252_tenor4",
+        "expected": 99.8015873015873,
+        "actual": 99.8015873016,
+        "passed": true
+      },
+      {
+        "name": "rank756_tenor4",
+        "expected": 99.93386243386243,
+        "actual": 99.9338624339,
+        "passed": true
+      },
+      {
+        "name": "rank252_tenor5",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "rank756_tenor5",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_0",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_0",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_2",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_3",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_3",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_4",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_4",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_5",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_5",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_6",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_6",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rankMissing252_7",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rankMissing756_7",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts0_0",
+        "expected": -2,
+        "actual": -2,
+        "passed": true
+      },
+      {
+        "name": "parts0_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "parts0_2",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "parts0_3",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "parts1_0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "parts1_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "parts1_2",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "parts1_3",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "parts2_0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "parts2_1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "parts2_2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "parts2_3",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "parts3_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts3_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts3_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts3_3",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts4_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts4_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts4_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts4_3",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts5_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts5_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts5_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts5_3",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "parts6_0",
+        "expected": -1,
+        "actual": -1,
+        "passed": true
+      },
+      {
+        "name": "parts6_1",
+        "expected": -2,
+        "actual": -2,
+        "passed": true
+      },
+      {
+        "name": "parts6_2",
+        "expected": -3,
+        "actual": -3,
+        "passed": true
+      },
+      {
+        "name": "parts6_3",
+        "expected": -6,
+        "actual": -6,
+        "passed": true
+      },
+      {
+        "name": "parts7_0",
+        "expected": 0.1,
+        "actual": 0.09999999999999999,
+        "passed": true
+      },
+      {
+        "name": "parts7_1",
+        "expected": -0.2,
+        "actual": -0.19999999999999998,
+        "passed": true
+      },
+      {
+        "name": "parts7_2",
+        "expected": 0.3,
+        "actual": 0.3,
+        "passed": true
+      },
+      {
+        "name": "parts7_3",
+        "expected": 0.2,
+        "actual": 0.2,
+        "passed": true
+      },
+      {
+        "name": "concentration0_0",
+        "expected": 0.2857142857142857,
+        "actual": 0.2857142857142857,
+        "passed": true
+      },
+      {
+        "name": "concentration0_1",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "concentration0_2",
+        "expected": 21,
+        "actual": 21,
+        "passed": true
+      },
+      {
+        "name": "leaders0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "concentration1_0",
+        "expected": 0.8333333333333334,
+        "actual": 0.8333333333333334,
+        "passed": true
+      },
+      {
+        "name": "concentration1_1",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "concentration1_2",
+        "expected": 12,
+        "actual": 12,
+        "passed": true
+      },
+      {
+        "name": "leaders1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "concentration2_0",
+        "expected": 0.5,
+        "actual": 0.5,
+        "passed": true
+      },
+      {
+        "name": "concentration2_1",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "concentration2_2",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "leaders2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties2",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "concentration3_0",
+        "expected": 0.16666666666666666,
+        "actual": 0.16666666666666666,
+        "passed": true
+      },
+      {
+        "name": "concentration3_1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "concentration3_2",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "leaders3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties3",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "concentration4_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration4_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration4_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "leaders4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties4",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "concentration5_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration5_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration5_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "leaders5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties5",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "concentration6_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration6_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration6_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "leaders6",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties6",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "concentration7_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration7_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "concentration7_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "leaders7",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties7",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "concentration8_0",
+        "expected": 0.5000000000125,
+        "actual": 0.500000000025,
+        "passed": true
+      },
+      {
+        "name": "concentration8_1",
+        "expected": 1.00000000005,
+        "actual": 1.0000000001,
+        "passed": true
+      },
+      {
+        "name": "concentration8_2",
+        "expected": 2.00000000005,
+        "actual": 2.0000000001,
+        "passed": true
+      },
+      {
+        "name": "leaders8",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties8",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "concentration9_0",
+        "expected": 0.50000000005,
+        "actual": 0.50000000005,
+        "passed": true
+      },
+      {
+        "name": "concentration9_1",
+        "expected": 1.0000000002,
+        "actual": 1.0000000002,
+        "passed": true
+      },
+      {
+        "name": "concentration9_2",
+        "expected": 2.0000000002,
+        "actual": 2.0000000002,
+        "passed": true
+      },
+      {
+        "name": "leaders9",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "ties9",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "direction0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "direction1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "direction2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "direction3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "direction4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "direction5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence6",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence7",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence8",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence9",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence10",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence11",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence12",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "persistence13",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement6",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "agreement7",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "confirmed0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "confirmed1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "confirmed2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "confirmed3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence6",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence7",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence8",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence9",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence10",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence11",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidence12",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicEvidenceDecimal",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicStatus0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicStatus1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicStatus2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicStatus3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicStatus4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicStatus5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicStatus6",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      }
+    ]
+  },
+  "moduleFixtures": {
+    "passed": true,
+    "unitChecks": 159,
+    "ledgerChecks": 424,
+    "ledger": {
+      "file": "tradingview-qa-ledger-2007-2026.csv",
+      "sha256": "1ee15cd93122d4b50a7db07a0a41a1f768496a09307e65154731b0d9f92cb771",
+      "firstDate": "2007-07-03",
+      "lastDate": "2026-12-11",
+      "accepted": 4217,
+      "thresholds": "base2/5bp; so sánhfloat tròn9 chữ số như Pine; không dump state gốc TradingView",
+      "binaryStrictSwitches": 304,
+      "pine9Switches": 308,
+      "stateDaysChangedByComparison": 25,
+      "rows": 4540,
+      "features": 4000,
+      "candidates": 430,
+      "picks": [
+        {
+          "index": 4512,
+          "date": "2026-11-04",
+          "total": 0.41716398742869853,
+          "shape": 0.19243264622546077,
+          "dynamics": 0.69506210753669,
+          "environment": 0.04399682438035162,
+          "outcome5": -0.6766666666666765,
+          "outcome10": -1.0966666666665787,
+          "outcome20": -1.2666666666666515
+        },
+        {
+          "index": 4475,
+          "date": "2026-09-14",
+          "total": 0.5209681289347214,
+          "shape": 0.21401903001446435,
+          "dynamics": 0.8749544750061833,
+          "environment": 0.053608726486977336,
+          "outcome5": 0.9066666666666379,
+          "outcome10": 1.17999999999995,
+          "outcome20": 0.08666666666664469
+        },
+        {
+          "index": 4443,
+          "date": "2026-07-30",
+          "total": 0.6262661816309693,
+          "shape": 0.33119878503450656,
+          "dynamics": 1.0282596948242275,
+          "environment": 0.09806811691653776,
+          "outcome5": 1.3900000000000432,
+          "outcome10": 2.4066666666666947,
+          "outcome20": 3.9466666666666583
+        },
+        {
+          "index": 4390,
+          "date": "2026-05-18",
+          "total": 0.7262282741539055,
+          "shape": 0.8386355546610603,
+          "dynamics": 0.8244877197387572,
+          "environment": 0.4462431231963135,
+          "outcome5": 0.6333333333332689,
+          "outcome10": 5.866666666666617,
+          "outcome20": 9.160000000000025
+        },
+        {
+          "index": 4369,
+          "date": "2026-04-17",
+          "total": 0.9963567688384453,
+          "shape": 1.1980889026034989,
+          "dynamics": 1.119580278497266,
+          "environment": 0.5378693278937638,
+          "outcome5": 1.7333333333333485,
+          "outcome10": 1.8333333333333144,
+          "outcome20": 2.4666666666665833
+        }
+      ],
+      "switches": 308,
+      "candidateConfirmed": 469,
+      "candidateFailed": 608,
+      "candidateCensored": 76,
+      "returnsABA": 133
+    },
+    "ledgerSkipped": false
+  },
+  "baseLedger": {
+    "passed": true,
+    "checks": 122580,
+    "rows": 4540,
+    "series": [
+      "1Y",
+      "2Y",
+      "3Y",
+      "5Y",
+      "7Y",
+      "10Y",
+      "Level",
+      "mean1Y2Y",
+      "slope10Y2Y",
+      "absBelly"
+    ],
+    "ranks": [
+      252,
+      756
+    ],
+    "rankOffset": 1,
+    "rankCoverage": 0.9,
+    "deltaHorizon": 20,
+    "deltaSpan": 21,
+    "deltaCoverage": 0.8,
+    "deltaEndpoints": true
+  },
+  "modulePageHooks": {
+    "passed": true,
+    "checks": 5279,
+    "pages": [
+      {
+        "page": "Tương đồng lịch sử",
+        "passed": true,
+        "tail": {
+          "state": 2,
+          "slots": 2605,
+          "episodes": 0,
+          "outcomes": 0,
+          "archive": 2605,
+          "trSlot": 0,
+          "analog": 1,
+          "transition": 0,
+          "tests": 1
+        }
+      },
+      {
+        "page": "Chuyển trạng thái",
+        "passed": true,
+        "tail": {
+          "state": 2,
+          "slots": 2605,
+          "episodes": 0,
+          "outcomes": 0,
+          "archive": 0,
+          "trSlot": 2605,
+          "analog": 0,
+          "transition": 1,
+          "tests": 1,
+          "candidateState": 2,
+          "candidateRun": 1,
+          "candidateStarted": 158,
+          "candidateConfirmed": 153,
+          "candidateFailed": 1,
+          "candidateCensored": 3,
+          "confirmedState": 0,
+          "beforeConfirmed": 0,
+          "switches": 137,
+          "returnsABA": 3,
+          "returnOpportunities": 132,
+          "firstIntervalsExcluded": 5,
+          "missingIntervalsExcluded": 16,
+          "recentSwitches": 5,
+          "recentN": 60,
+          "matrix0": 0,
+          "matrix1": 23,
+          "matrix2": 22,
+          "matrix3": 0,
+          "matrix4": 0,
+          "matrix5": 0,
+          "matrix6": 0,
+          "matrix7": 0,
+          "matrix8": 0,
+          "matrix9": 20,
+          "matrix10": 0,
+          "matrix11": 0,
+          "matrix12": 0,
+          "matrix13": 0,
+          "matrix14": 0,
+          "matrix15": 0,
+          "matrix16": 23,
+          "matrix17": 0,
+          "matrix18": 21,
+          "matrix19": 0,
+          "matrix20": 0,
+          "matrix21": 0,
+          "matrix22": 0,
+          "matrix23": 0,
+          "matrix24": 22,
+          "matrix25": 0,
+          "matrix26": 2,
+          "matrix27": 0,
+          "matrix28": 0,
+          "matrix29": 2,
+          "matrix30": 0,
+          "matrix31": 0,
+          "matrix32": 0,
+          "matrix33": 0,
+          "matrix34": 2,
+          "matrix35": 0,
+          "rate": 99.3506493506,
+          "open": null
+        }
+      }
+    ]
+  },
+  "extensionFixtures": {
+    "passed": true,
+    "checks": 124,
+    "cases": [
+      {
+        "name": "linear_valid",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "linear_validSteps",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "linear_net",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "linear_totalAbs",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "linear_efficiency",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "linear_maxShare",
+        "expected": 0.05,
+        "actual": 0.05,
+        "passed": true
+      },
+      {
+        "name": "linear_up",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "linear_down",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "linear_flat",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "linear_streakUp",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "linear_streakDown",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "linear_streakFlat",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "linear_maxAbs",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "linear_influenceDay",
+        "expected": 8726400000,
+        "actual": 8726400000,
+        "passed": true
+      },
+      {
+        "name": "linear_influenceMove",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "linear_netWithout",
+        "expected": 19,
+        "actual": 19,
+        "passed": true
+      },
+      {
+        "name": "linear_ties",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "flat_valid",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "flat_validSteps",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "flat_net",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "flat_totalAbs",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "flat_efficiency",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "flat_maxShare",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "flat_up",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "flat_down",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "flat_flat",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "flat_streakUp",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "flat_streakDown",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "flat_streakFlat",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "flat_maxAbs",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "flat_influenceDay",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "flat_influenceMove",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "flat_netWithout",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "flat_ties",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "zigzag_valid",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "zigzag_validSteps",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "zigzag_net",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "zigzag_totalAbs",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "zigzag_efficiency",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "zigzag_maxShare",
+        "expected": 0.05,
+        "actual": 0.05,
+        "passed": true
+      },
+      {
+        "name": "zigzag_up",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "zigzag_down",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "zigzag_flat",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "zigzag_streakUp",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "zigzag_streakDown",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "zigzag_streakFlat",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "zigzag_maxAbs",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "zigzag_influenceDay",
+        "expected": 8726400000,
+        "actual": 8726400000,
+        "passed": true
+      },
+      {
+        "name": "zigzag_influenceMove",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "zigzag_netWithout",
+        "expected": -1,
+        "actual": -1,
+        "passed": true
+      },
+      {
+        "name": "zigzag_ties",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "jump_valid",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "jump_validSteps",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "jump_net",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "jump_totalAbs",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "jump_efficiency",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "jump_maxShare",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "jump_up",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "jump_down",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "jump_flat",
+        "expected": 19,
+        "actual": 19,
+        "passed": true
+      },
+      {
+        "name": "jump_streakUp",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "jump_streakDown",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "jump_streakFlat",
+        "expected": 14,
+        "actual": 14,
+        "passed": true
+      },
+      {
+        "name": "jump_maxAbs",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "jump_influenceDay",
+        "expected": 9158400000,
+        "actual": 9158400000,
+        "passed": true
+      },
+      {
+        "name": "jump_influenceMove",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "jump_netWithout",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "jump_ties",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "hole_valid",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "hole_pairs",
+        "expected": 18,
+        "actual": 18,
+        "passed": true
+      },
+      {
+        "name": "hole_not_zero",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "hole_net",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "duplicate_invalid",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "duplicate_pairs",
+        "expected": 19,
+        "actual": 19,
+        "passed": true
+      },
+      {
+        "name": "band_valid",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "band_flat",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "band_up",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "band_down",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "band_totalAbs",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "band_net",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "band_efficiency",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "band_maxShare",
+        "expected": 0.5,
+        "actual": 0.5,
+        "passed": true
+      },
+      {
+        "name": "band_streakFlat",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "band_netWithout",
+        "expected": -2,
+        "actual": -2,
+        "passed": true
+      },
+      {
+        "name": "band_ties",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "spread_valid",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "spread_bp",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "spread_delta",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "spread_scale",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "env0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env6",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env7",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "env8",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA5",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA6",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA7",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA8",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "moneyQA9",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "dates0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "dates1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "dates2",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "dates3",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "dates4",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "dates5",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta0",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta1",
+        "expected": -10000,
+        "actual": -10000,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta2",
+        "expected": 10000,
+        "actual": 10000,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta3",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta4",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta5",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta6",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta7",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta8",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "moneyDelta9",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      }
+    ]
+  },
+  "calendar": {
+    "passed": true,
+    "checks": 27403,
+    "distinctDates": 4567,
+    "oracle": "Intl Asia/Ho_Chi_Minh; kiểm GMT+07:00 trên mọi ngày nguồn và ±1ms ở biên",
+    "domain": "2007+ theo ledger, không claim các đổi múi giờ VN trước đó"
+  },
+  "productionParity": {
+    "passed": true,
+    "checks": 1297324,
+    "differenceCount": 0,
+    "roundingBoundary": {
+      "count": 54,
+      "maxDifferenceBp": 1.000000082740371e-08,
+      "maxUlpBp": 3.552713678800501e-15,
+      "byMetric": {
+        "group20_0": 10,
+        "group20_1": 44
+      }
+    },
+    "differences": [],
+    "maxNumericDifference": 1.000000082740371e-08,
+    "allBarMetrics": 498,
+    "tailOnlyMetrics": 34,
+    "note": "Không override canonical guard. Model/QA/caches/events so từngbar; bufferchỉrender so đúng mốc cuối."
+  },
+  "plotParity": {
+    "passed": true,
+    "checks": 31268,
+    "cases": [
+      {
+        "lastBarOpen": false,
+        "bars": 2605,
+        "committedSlots": 2605
+      },
+      {
+        "lastBarOpen": true,
+        "bars": 2605,
+        "committedSlots": 2604
+      }
+    ],
+    "notes": "Canonical render guard giữ nguyên; không dùng override lưu ring."
+  },
+  "sourceUnchanged": true,
+  "passed": true
+}

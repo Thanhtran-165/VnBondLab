@@ -1,14 +1,16 @@
-# Release Manifest — NEW 2.1
+# Release Manifest — FINAL4.0 R7
 
-Purpose: lưu gói VN YieldCurveLab NEW 2.1 (bàn giao 24/09/2026) làm bản vận hành hiện hành của package.
+Canonical: `src/VN_YieldCurveLab_NEW_4_0.pine`,120.922 bytes, SHA256 `e79f37d0b82a478f42a2bda081928116c10031123def04e4763c793acd0f4cc1`, build `FINAL4-20261214-07`, `YCL4 R7`,131 checks, toàn lịch sử (`calc_bars_count=0`).
 
-Canonical artifacts (bản vận hành):
-- `src/VN_YieldCurveLab_NEW_2_1.pine` — build `NEW2-20260924-02`, SHA-256 `0c64624faa624699d5ce6d8f4af1e1a1712e777e25265e55c45aa10e4b8b8bfe`, đã biên dịch/nghiệm thu trên TradingView 24/09/2026.
-- `README.md`, `CHANGELOG.md`, `VERSION`, `SHA256SUMS.txt`.
-- `docs/new_2_1/` — gói bàn giao 24/09 nguyên trạng 1:1 với zip gốc: TRANSIT, BENCHMARK, KIEM_TOAN_HOC_THUAT, FORMAT_VAN_HANH, MAU_BAN_TIN, `BAO_CAO_2026-09-24.jpg`, `NGHIEN_CUU_2026-09-24.jpg`, `UNVERIFIED/VN_YieldCurveLab_NEW_2_1_1_DRAFT.pine`.
+Baseline: NEW3.1 commit 11 ff 8 ad, SHA `cbda0819c8c3e63f37cb0f16f6cd19d93bf555fbd41ebd0ac04eb3ab9151ecc3`. Nhánh bàn giao `codex/ycl-new-4-0`; main không đổi.
 
-Non-operational (không dùng vận hành):
-- `docs/new_2_1/UNVERIFIED/VN_YieldCurveLab_NEW_2_1_1_DRAFT.pine` — build `20260924-03` chỉ sửa chữ dòng `CONFIRMED S`, chưa biên dịch/nghiệm thu TradingView.
-- `src/VN_YieldCurveLab_v3_4_0.pine` + `tests/*` + `docs/QA_STATUS.md` + `docs/AI_BENCHMARK.md` + `docs/runtime/*` + `docs/design/*` — baseline v3.4.0 (05/09/2026) giữ nguyên để đối chiếu lịch sử; `tests/verify_release.py` vẫn khóa vào file v3.4.0.
+Artifacts công khai:
 
-Ghi chú vận hành: chạy thủ công, không automation; mỗi lần chạy kiểm tra build hiển thị, QA/TEST, tuổi nguồn và 6/6 kỳ hạn. Chi tiết quy tắc trong `docs/new_2_1/TRANSIT_NEW_2_1_MAIN_SESSION.md`.
+- Pine canonical và các baseline giữ nguyên.
+- `docs/new_4_0/UPGRADE.md`, `METHODS.md`, `VALIDATION.md`, `COMPARISON_PRECISION.md`, `REGRESSION_RESULT.json`, `SHA256SUMS_NEW_4_0.txt`.
+- `tests/runtime/differential_400.cjs`, `README_400.md`; dependency PineTS 0.13.1 đã khóa trong package-lock hiện có.
+- README, CHANGELOG, VERSION và manifest hash của package.
+
+Không công khai: CSV feed thật, ảnh/UI/log tài khoản TradingView, dump runtime, node_modules, scratch build hoặc các ZIP local. Chúng không được stage/commit.
+
+ZIP patch local được tạo từ baseline 11 ff 8 ad; ZIP TradingView validation local giữ bằng chứng và có thể chứa thông tin tài khoản. Hướng dẫn và SHA outputs đi kèm. Không merge/publish chỉ báo qua bước bàn giao này.

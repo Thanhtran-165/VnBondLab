@@ -1,4 +1,12 @@
-# Agent Handoff — đưa VN YieldCurveLab v3.4.0 lên GitHub
+# Handoff FINAL4.0 R7
+
+Bản hiện hành của nhánh này là `src/VN_YieldCurveLab_NEW_4_0.pine`. Đọc `docs/new_4_0/UPGRADE.md`, `VALIDATION.md`, `COMPARISON_PRECISION.md` và `tests/runtime/README_400.md`. Chỉ bàn giao trên nhánh `codex/ycl-new-4-0` từ 11 ff 8 ad; không đổi main hoặc publish chỉ báo. Feed CSV và ảnh/log TradingView chỉ local, không commit.
+
+Phần dưới là handoff baseline v 3.4.0 cũ, giữ để đối chiếu; không dùng làm metadata FINAL4.0.
+
+---
+
+# Agent Handoff — đưa VN YieldCurveLab v 3.4.0 lên GitHub
 
 ## Mục tiêu
 
