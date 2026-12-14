@@ -1,0 +1,896 @@
+{
+  "bars": 2605,
+  "tolerance": 1e-08,
+  "mockAdapter": true,
+  "sourceHashes": [
+    {
+      "file": "VN_YieldCurveLab_NEW_2_2_1.pine",
+      "bytes": 51767,
+      "sha256": "c78708d71884c60cc0571405f6cb409f00a8262eee228decf8774a59272f981d"
+    },
+    {
+      "file": "VN_YieldCurveLab_NEW_3_0.pine",
+      "bytes": 59009,
+      "sha256": "da372f285d63001be4997f45d269a710b2f0cb2bd71a6dfb18d45f635d1aa77d"
+    }
+  ],
+  "views": [
+    {
+      "view": "Báo cáo",
+      "metrics": 532,
+      "comparisons": 1385860,
+      "differenceCount": 0,
+      "differences": [],
+      "stateCounts": [
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        },
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        }
+      ],
+      "tail": [
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 0,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": null,
+          "ep0_state": null,
+          "ep0_entered": null,
+          "ep0_overlapSkipped": null,
+          "ep0_invalid": null,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": null,
+          "ep1_state": null,
+          "ep1_entered": null,
+          "ep1_overlapSkipped": null,
+          "ep1_invalid": null,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": null,
+          "ep2_state": null,
+          "ep2_entered": null,
+          "ep2_overlapSkipped": null,
+          "ep2_invalid": null,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        },
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 0,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": null,
+          "ep0_state": null,
+          "ep0_entered": null,
+          "ep0_overlapSkipped": null,
+          "ep0_invalid": null,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": null,
+          "ep1_state": null,
+          "ep1_entered": null,
+          "ep1_overlapSkipped": null,
+          "ep1_invalid": null,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": null,
+          "ep2_state": null,
+          "ep2_entered": null,
+          "ep2_overlapSkipped": null,
+          "ep2_invalid": null,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        }
+      ]
+    },
+    {
+      "view": "Nghiên cứu",
+      "metrics": 532,
+      "comparisons": 1385860,
+      "differenceCount": 0,
+      "differences": [],
+      "stateCounts": [
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        },
+        {
+          "0": 68,
+          "1": 225,
+          "2": 582,
+          "3": 565,
+          "4": 171,
+          "5": 214,
+          "6": 780
+        }
+      ],
+      "tail": [
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 3,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": 1737910800000,
+          "ep0_state": 5,
+          "ep0_entered": 53,
+          "ep0_overlapSkipped": 101,
+          "ep0_invalid": 1,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": 1737824400000,
+          "ep1_state": 5,
+          "ep1_entered": 53,
+          "ep1_overlapSkipped": 100,
+          "ep1_invalid": 1,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": 1737738000000,
+          "ep2_state": 5,
+          "ep2_entered": 53,
+          "ep2_overlapSkipped": 98,
+          "ep2_invalid": 1,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        },
+        {
+          "nativeTestsComplete": 1,
+          "level": 2.5320162612,
+          "slope": 0.8,
+          "belly": 10,
+          "rank252": 38.2470119522,
+          "rank756": 29.7082228117,
+          "levelD20": -27.72161724,
+          "coverage": 60,
+          "historySize": 840,
+          "episodesSize": 3,
+          "d1_0": -1.66257588,
+          "d5_0": -8.52447399,
+          "d20_0": -27.72161724,
+          "d60_0": 14.12486948,
+          "d1_1": -1.66257588,
+          "d5_1": -8.52447399,
+          "d20_1": -27.72161724,
+          "d60_1": 14.12486948,
+          "d1_2": -1.66257588,
+          "d5_2": -8.52447399,
+          "d20_2": -27.72161724,
+          "d60_2": 14.12486948,
+          "d1_3": -1.66257588,
+          "d5_3": -8.52447399,
+          "d20_3": -27.72161724,
+          "d60_3": 14.12486948,
+          "d1_4": -1.66257588,
+          "d5_4": -8.52447399,
+          "d20_4": -27.72161724,
+          "d60_4": 14.12486948,
+          "d1_5": -1.66257588,
+          "d5_5": -8.52447399,
+          "d20_5": -27.72161724,
+          "d60_5": 14.12486948,
+          "group5_0": -8.52447399,
+          "group20_0": -27.72161724,
+          "states_0": 2,
+          "runs_0": 1,
+          "groupStates_0": 2,
+          "groupRuns_0": 1,
+          "ep0_startIndex": null,
+          "ep0_sourceDate": 1737910800000,
+          "ep0_state": 5,
+          "ep0_entered": 53,
+          "ep0_overlapSkipped": 101,
+          "ep0_invalid": 1,
+          "group5_1": -8.52447399,
+          "group20_1": -27.72161724,
+          "states_1": 2,
+          "runs_1": 1,
+          "groupStates_1": 2,
+          "groupRuns_1": 1,
+          "ep1_startIndex": null,
+          "ep1_sourceDate": 1737824400000,
+          "ep1_state": 5,
+          "ep1_entered": 53,
+          "ep1_overlapSkipped": 100,
+          "ep1_invalid": 1,
+          "group5_2": -8.52447399,
+          "group20_2": -27.72161724,
+          "states_2": 2,
+          "runs_2": 1,
+          "groupStates_2": 2,
+          "groupRuns_2": 1,
+          "ep2_startIndex": null,
+          "ep2_sourceDate": 1737738000000,
+          "ep2_state": 5,
+          "ep2_entered": 53,
+          "ep2_overlapSkipped": 98,
+          "ep2_invalid": 1,
+          "cover2": 2,
+          "cover6": 6,
+          "cover11": 10,
+          "cover21": 20,
+          "cover61": 60,
+          "clockTail": 1734541200000,
+          "stateHistoryTail": 5,
+          "signedBelly": 10,
+          "signedBellyD20": 0,
+          "frontSlope": 13.33333333333333,
+          "backSlope": 7.999999999999998,
+          "slopeRank": 50,
+          "bellyRank": 50,
+          "score": 44.7111553785,
+          "scoreD20": -22.163844621499997,
+          "valueEffect": -22.232142857200003,
+          "referenceEffect": 0.0682982357000057
+        }
+      ]
+    }
+  ],
+  "helperFixtures": {
+    "passed": true,
+    "checks": 72,
+    "cases": [
+      {
+        "name": "q_empty_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_empty_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_empty_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_single_0",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_single_1",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_single_2",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_pair_0",
+        "expected": 2.5,
+        "actual": 2.5,
+        "passed": true
+      },
+      {
+        "name": "q_pair_1",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "q_pair_2",
+        "expected": 7.5,
+        "actual": 7.5,
+        "passed": true
+      },
+      {
+        "name": "q_unsorted_0",
+        "expected": -4,
+        "actual": -4,
+        "passed": true
+      },
+      {
+        "name": "q_unsorted_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "q_unsorted_2",
+        "expected": 4,
+        "actual": 4,
+        "passed": true
+      },
+      {
+        "name": "q_even_0",
+        "expected": 7.5,
+        "actual": 7.5,
+        "passed": true
+      },
+      {
+        "name": "q_even_1",
+        "expected": 15,
+        "actual": 15,
+        "passed": true
+      },
+      {
+        "name": "q_even_2",
+        "expected": 22.5,
+        "actual": 22.5,
+        "passed": true
+      },
+      {
+        "name": "q_ties_0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "q_ties_1",
+        "expected": 5,
+        "actual": 5,
+        "passed": true
+      },
+      {
+        "name": "q_ties_2",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "q_three_0",
+        "expected": 1.5,
+        "actual": 1.5,
+        "passed": true
+      },
+      {
+        "name": "q_three_1",
+        "expected": 2,
+        "actual": 2,
+        "passed": true
+      },
+      {
+        "name": "q_three_2",
+        "expected": 6,
+        "actual": 6,
+        "passed": true
+      },
+      {
+        "name": "q_negative_0",
+        "expected": -5,
+        "actual": -5,
+        "passed": true
+      },
+      {
+        "name": "q_negative_1",
+        "expected": -3,
+        "actual": -3,
+        "passed": true
+      },
+      {
+        "name": "q_negative_2",
+        "expected": -1.75,
+        "actual": -1.75,
+        "passed": true
+      },
+      {
+        "name": "q_min",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "q_max",
+        "expected": 10,
+        "actual": 10,
+        "passed": true
+      },
+      {
+        "name": "q_lowInvalid",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "q_highInvalid",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rate0_0",
+        "expected": 40,
+        "actual": 40,
+        "passed": true
+      },
+      {
+        "name": "rate0_1",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "rate0_2",
+        "expected": 40,
+        "actual": 40,
+        "passed": true
+      },
+      {
+        "name": "rate1_0",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rate1_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate1_2",
+        "expected": 50,
+        "actual": 50,
+        "passed": true
+      },
+      {
+        "name": "rate2_0",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate2_1",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "rate2_2",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate3_0",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "rate3_1",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate3_2",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "rate4_0",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rate4_1",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "rate4_2",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme0_min",
+        "expected": 25,
+        "actual": 25,
+        "passed": true
+      },
+      {
+        "name": "extreme0_max",
+        "expected": -25,
+        "actual": -25,
+        "passed": true
+      },
+      {
+        "name": "extreme1_min",
+        "expected": 20,
+        "actual": 20,
+        "passed": true
+      },
+      {
+        "name": "extreme1_max",
+        "expected": -10,
+        "actual": -10,
+        "passed": true
+      },
+      {
+        "name": "extreme2_min",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme2_max",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme3_min",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme3_max",
+        "expected": null,
+        "actual": null,
+        "passed": true
+      },
+      {
+        "name": "extreme4_min",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "extreme4_max",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "extreme5_min",
+        "expected": 34.333333333333336,
+        "actual": 34.333333333333336,
+        "passed": true
+      },
+      {
+        "name": "extreme5_max",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "extreme6_min",
+        "expected": 3,
+        "actual": 3,
+        "passed": true
+      },
+      {
+        "name": "extreme6_max",
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      {
+        "name": "shape0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "shape1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "shape2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "shape3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicBreadth4",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap0",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap1",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap2",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "publicGap3",
+        "expected": 1,
+        "actual": 1,
+        "passed": true
+      },
+      {
+        "name": "inputFirst",
+        "expected": 100,
+        "actual": 100,
+        "passed": true
+      },
+      {
+        "name": "inputLast",
+        "expected": -100,
+        "actual": -100,
+        "passed": true
+      }
+    ]
+  },
+  "sourceUnchanged": true,
+  "passed": true,
+  "native": {
+    "sourceSHA256": "da372f285d63001be4997f45d269a710b2f0cb2bd71a6dfb18d45f635d1aa77d",
+    "closedCommits": 4540,
+    "firstDay": "2007-07-03",
+    "lastDay": "2026-12-11",
+    "nativeChecks": 82,
+    "nativeExpected": 82,
+    "base20OutcomeN": [
+      16,
+      35,
+      30,
+      30,
+      35,
+      7
+    ],
+    "base20Total": 153,
+    "viewsPassed": 10,
+    "initialTimeoutAttempts": 4,
+    "calcBarsCount": 0,
+    "profilerEnabled": false,
+    "layoutRestored": true,
+    "autosaveRestored": true
+  }
+}
